@@ -79,23 +79,6 @@
   .result-score span { font-size:18px; color:#8fb8dd; }
   .motiv { text-align:center; font-size:14px; color:#b8d4f0; margin-bottom:18px; line-height:1.5; }
 
-  /* ===== LEADERBOARD ===== */
-  .lb-list { max-height:52vh; overflow-y:auto; margin-bottom:14px; }
-  .lb-row { display:grid; grid-template-columns:38px 1fr auto auto; gap:8px; align-items:center; padding:10px 12px; border-radius:10px; background:#0e1a33; margin-bottom:6px; font-size:13px; }
-  .lb-row.top1 { background:linear-gradient(90deg,rgba(255,200,40,.25),#0e1a33); border:1px solid #ffd54a; }
-  .lb-row.top2 { background:linear-gradient(90deg,rgba(200,200,220,.18),#0e1a33); border:1px solid #b8c8e0; }
-  .lb-row.top3 { background:linear-gradient(90deg,rgba(200,140,60,.18),#0e1a33); border:1px solid #d09050; }
-  .lb-rank { font-weight:900; color:#5fd0ff; text-align:center; }
-  .lb-name { font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .lb-class { font-size:11px; color:#8fb8dd; font-weight:600; }
-  .lb-score { font-weight:900; color:#ffd54a; font-size:16px; }
-  .lb-correct { font-size:11px; color:#7ef0c4; }
-  .lb-empty { text-align:center; padding:30px; color:#8fb8dd; font-size:14px; }
-  .msg { text-align:center; font-size:13px; padding:10px; border-radius:10px; margin-bottom:10px; display:none; }
-  .msg.show { display:block; }
-  .msg.ok { background:rgba(56,210,122,.2); color:#7ef0c4; border:1px solid #38d27a; }
-  .msg.err { background:rgba(255,91,122,.2); color:#ff9bb0; border:1px solid #ff5b7a; }
-
   /* ===== CONTROLS ===== */
   #ctrlHint { position:fixed; bottom:14px; left:50%; transform:translateX(-50%); font-size:11px; color:rgba(180,210,240,.55); text-align:center; pointer-events:none; z-index:15; background:rgba(10,20,45,.5); padding:6px 14px; border-radius:999px; white-space:nowrap; transition:opacity 0.3s; }
   #touchBtns { position:fixed; bottom:30px; right:14px; display:none; flex-direction:column; gap:8px; z-index:18; }
@@ -111,11 +94,27 @@
 
   .hidden { display:none !important; }
   #fadeOverlay { position:fixed; inset:0; background:#000; opacity:0; pointer-events:none; z-index:100; transition:opacity 0.5s; }
-
-  /* Tambahan untuk Slider Volume */
   .volume-control { display:flex; align-items:center; justify-content:space-between; background:#0e1a33; border:2px solid #2b4a7a; border-radius:12px; padding:10px 14px; margin-bottom:14px; font-size:14px; font-weight:700; }
   input[type=range] { -webkit-appearance: none; width: 50%; height: 6px; background: #2b4a7a; border-radius: 3px; outline: none; padding: 0; margin: 0; }
   input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #5fd0ff; cursor: pointer; }
+
+  /* ===== MENU KUSTOMISASI ===== */
+  #customScreen { display:none; flex-direction:column; justify-content:space-between; padding:20px; z-index:55; }
+  #customScreen.active { display:flex; }
+  #customCanvasContainer { position:absolute; inset:0; z-index:-1; }
+  .custom-ui { width:100%; display:flex; flex-direction:column; align-items:center; pointer-events:none; z-index:10; }
+  .custom-header { text-align:center; margin-top:10px; }
+  .custom-header h1 { font-size:24px; color:#5fd0ff; font-weight:900; text-shadow:0 2px 10px rgba(0,0,0,0.8); }
+  .custom-tabs { display:flex; gap:8px; margin-top:10px; pointer-events:auto; background:rgba(10,20,45,0.8); padding:6px; border-radius:999px; border:1px solid #2b4a7a; }
+  .custom-tab { background:transparent; border:none; color:#8fb8dd; padding:8px 16px; font-size:14px; font-weight:800; border-radius:999px; cursor:pointer; transition:all 0.2s; }
+  .custom-tab.active { background:#3a8ae0; color:#fff; }
+  .custom-bottom { width:100%; background:rgba(10,20,45,0.9); border-radius:20px 20px 0 0; padding:16px; pointer-events:auto; border-top:2px solid #2b4a7a; margin-bottom:-20px; display:flex; flex-direction:column; gap:10px;}
+  .item-list { display:flex; gap:10px; overflow-x:auto; padding:4px 0; scrollbar-width:none; }
+  .item-list::-webkit-scrollbar { display:none; }
+  .item-btn { min-width:60px; height:60px; border-radius:12px; border:2px solid #2b4a7a; background:#1a2b4d; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:24px; transition:all 0.2s; flex-shrink:0; position:relative; overflow:hidden;}
+  .item-btn.active { border-color:#5fd0ff; background:#24406e; transform:scale(1.05); box-shadow:0 0 12px rgba(95,208,255,0.4); }
+  .item-color { width:100%; height:100%; border-radius:10px; }
+  .btn-select { width:100%; padding:16px; border:none; border-radius:14px; background:linear-gradient(135deg,#38d27a,#1ea45c); color:#04180d; font-weight:900; font-size:16px; box-shadow:0 6px 20px rgba(56,210,122,.4); cursor:pointer;}
 </style>
 </head>
 <body>
@@ -165,7 +164,7 @@
   </div>
 </div>
 
-<!-- MENU -->
+<!-- MENU UTAMA -->
 <div id="menuScreen" class="screen active">
   <div class="screen-bg"></div>
   <div class="card">
@@ -189,24 +188,52 @@
       <span>🔊 Volume BGM</span>
       <input type="range" id="bgmVolume" min="0" max="1" step="0.1" value="0.6">
     </div>
-    <button class="btn btn-primary" id="startBtn">▶ MULAI MAIN</button>
-    <div class="btn-row">
-      <button class="btn btn-ghost" id="lbBtn">🏆 LEADERBOARD</button>
+    <div class="btn-row" style="margin-bottom:14px;">
+        <button class="btn btn-secondary" id="customBtn">👕 PILIH KARAKTER</button>
     </div>
+    <button class="btn btn-primary" id="startBtn">▶ MULAI MAIN</button>
   </div>
 </div>
 
-<!-- LEADERBOARD SCREEN -->
-<div id="lbScreen" class="screen">
-  <div class="screen-bg"></div>
-  <div class="card">
-    <h1 class="logo" style="font-size:24px;">🏆 LEADERBOARD</h1>
-    <p class="subtitle">10 Nilai Kuis Tertinggi</p>
-    <div id="lbMsg" class="msg"></div>
-    <div id="lbList" class="lb-list"></div>
-    <button class="btn btn-secondary" id="lbRefresh">🔄 REFRESH</button>
-    <div class="btn-row">
-      <button class="btn btn-ghost" id="lbBack">← KEMBALI</button>
+<!-- MENU KUSTOMISASI KARAKTER -->
+<div id="customScreen" class="screen" style="background:#0a1226;">
+  <div id="customCanvasContainer"></div>
+  
+  <div class="custom-ui">
+    <div class="custom-header">
+      <h1>Pilih Karakter</h1>
+      <div class="custom-tabs">
+        <button class="custom-tab active" data-tab="tabChar">Karakter</button>
+        <button class="custom-tab" data-tab="tabCloth">Baju</button>
+        <button class="custom-tab" data-tab="tabHat">Topi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-ui" style="justify-content:flex-end;">
+    <div class="custom-bottom">
+      <!-- Konten Tab Karakter -->
+      <div id="tabChar" class="item-list">
+        <button class="item-btn active" data-val="boy">👦 Cowok</button>
+        <button class="item-btn" data-val="girl">👧 Cewek</button>
+      </div>
+      <!-- Konten Tab Baju -->
+      <div id="tabCloth" class="item-list" style="display:none;">
+        <button class="item-btn active" data-val="0"><div class="item-color" style="background:#3a8ae0;"></div></button>
+        <button class="item-btn" data-val="1"><div class="item-color" style="background:#ff4a7a;"></div></button>
+        <button class="item-btn" data-val="2"><div class="item-color" style="background:#3ee07f;"></div></button>
+        <button class="item-btn" data-val="3"><div class="item-color" style="background:#ffd54a;"></div></button>
+        <button class="item-btn" data-val="4"><div class="item-color" style="background:#a87dff;"></div></button>
+      </div>
+      <!-- Konten Tab Topi -->
+      <div id="tabHat" class="item-list" style="display:none;">
+        <button class="item-btn active" data-val="0">❌</button>
+        <button class="item-btn" data-val="1">🧢<br><span style="font-size:9px; color:#fff;">Cap</span></button>
+        <button class="item-btn" data-val="2">👒<br><span style="font-size:9px; color:#fff;">Beanie</span></button>
+        <button class="item-btn" data-val="3">🎩<br><span style="font-size:9px; color:#fff;">Topi</span></button>
+        <button class="item-btn" data-val="4">🎽<br><span style="font-size:9px; color:#fff;">Head</span></button>
+      </div>
+      <button class="btn-select" id="confirmCustomBtn">✔ PILIH KARAKTER INI</button>
     </div>
   </div>
 </div>
@@ -214,7 +241,7 @@
 <!-- RESULT SCREEN -->
 <div id="resultScreen" class="screen">
   <div class="screen-bg"></div>
-  <div class="card">
+  <div class="card" id="resultCard" style="background: #0e1a33;">
     <h1 class="logo" style="font-size:24px;">HASIL PETUALANGAN</h1>
     <div class="result-score" id="resultScore">0<span>/100</span></div>
     <div class="result-stats">
@@ -228,8 +255,10 @@
       <div class="result-row"><span>Koin Dikumpulkan</span><span class="val" id="resCoins">0</span></div>
     </div>
     <p class="motiv" id="resultMotiv">Hebat! Kamu telah menyelesaikan petualangan!</p>
-    <button class="btn btn-accent" id="submitLbBtn">📤 KIRIM NILAI KE LEADERBOARD</button>
-    <div id="submitMsg" class="msg" style="margin-top:10px;"></div>
+    
+    <button class="btn btn-accent" id="downloadBtn">📥 SIMPAN KARTU HASIL</button>
+    <div id="downloadMsg" class="msg" style="margin-top:10px;"></div>
+    
     <div class="btn-row">
       <button class="btn btn-primary" id="playAgainBtn">🔄 MAIN LAGI</button>
       <button class="btn btn-ghost" id="toMenuBtn">🏠 MENU</button>
@@ -239,26 +268,9 @@
 
 <!-- ===== Libraries ===== -->
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
 <script>
-/* =========================================================
-   DIGESTIVE DASH 3D — Game Logic (Final Version)
-   ========================================================= */
-
-/* ---------- SUPABASE CONFIG ---------- */
-const SUPABASE_URL = "GANTI_DENGAN_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "GANTI_DENGAN_SUPABASE_ANON_KEY";
-
-let supabaseClient = null;
-let supabaseReady = false;
-try {
-  if (SUPABASE_URL !== "GANTI_DENGAN_SUPABASE_URL" && SUPABASE_ANON_KEY !== "GANTI_DENGAN_SUPABASE_ANON_KEY") {
-    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    supabaseReady = true;
-  }
-} catch(e) { console.warn("Supabase init error", e); }
-
 /* ---------- SOAL ---------- */
 const QUIZ_BANK = [
   { q:"Organ pencernaan yang berfungsi menghubungkan mulut dengan lambung dan menyalurkan makanan melalui gerakan peristaltik adalah ....", o:["Usus halus","Kerongkongan","Usus besar","Rektum"], a:1, p:"Kerongkongan menyalurkan makanan dari mulut menuju lambung melalui gerakan peristaltik." },
@@ -283,7 +295,10 @@ const G = {
   quizActive:false,
   startTime:0, finishTime:0,
   musicOn:true,
-  submitting:false, submitted:false
+  // Karakter Kostum
+  charGender: "boy",
+  clothColor: "#3a8ae0",
+  hatType: 0
 };
 
 const DIFF = {
@@ -293,14 +308,14 @@ const DIFF = {
 };
 
 const $ = id => document.getElementById(id);
-const menuScreen = $("menuScreen"), lbScreen = $("lbScreen"), resultScreen = $("resultScreen");
+const menuScreen = $("menuScreen"), resultScreen = $("resultScreen"), customScreen = $("customScreen");
 const hud = $("hud"), ctrlHint = $("ctrlHint"), touchBtns = $("touchBtns");
 const quizPanel = $("quizPanel"), quizNum = $("quizNum"), quizQuestion = $("quizQuestion"),
       quizOptions = $("quizOptions"), quizFeedback = $("quizFeedback"), quizNext = $("quizNext");
 const countdown = $("countdown"), countdownText = $("countdownText");
 const fadeOverlay = $("fadeOverlay");
 
-/* ---------- THREE.JS SETUP ---------- */
+/* ---------- THREE.JS MAIN GAME SETUP ---------- */
 let scene, camera, renderer;
 let player, playerParts = {};
 let lanes = [-2.4, 0, 2.4];
@@ -317,9 +332,14 @@ let distance = 0;
 let clock;
 let cameraShake = 0;
 let particles = [];
-
 let targetLean = 0, currentLean = 0;
 let squashStretch = 1;
+
+/* ---------- THREE.JS CUSTOM PREVIEW SETUP ---------- */
+let customScene, customCamera, customRenderer;
+let customPlayerParts = {};
+let customPlayerGroup;
+let customAnimTime = 0;
 
 function initThree() {
   scene = new THREE.Scene();
@@ -376,6 +396,7 @@ function initThree() {
     scene.add(sw);
   }
 
+  // Lingkungan
   for (let i=0;i<24;i++){
     const side = i%2===0 ? -1 : 1;
     const z = -8 - i*14;
@@ -426,71 +447,255 @@ function initThree() {
     scene.add(crown);
   }
 
-  createPlayer();
+  createMainPlayer();
+  initCustomPreview();
 }
 
-function createPlayer() {
-  player = new THREE.Group();
-  player.position.set(0, 0, 0);
+function buildCharacter(isMain) {
+  const group = new THREE.Group();
+  const parts = {};
 
   const skinMat = new THREE.MeshStandardMaterial({ color:0xffd0a8, roughness:0.8 });
-  const shirtMat = new THREE.MeshStandardMaterial({ color:0x3a8ae0, roughness:0.7 });
-  const pantsMat = new THREE.MeshStandardMaterial({ color:0x22447a, roughness:0.8 });
+  const shirtMat = new THREE.MeshStandardMaterial({ color:G.clothColor, roughness:0.7 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: G.charGender === "girl" ? 0xa04090 : 0x22447a, roughness:0.8 });
   const shoeMat = new THREE.MeshStandardMaterial({ color:0xff5b7a, roughness:0.6 });
-  const hairMat = new THREE.MeshStandardMaterial({ color:0x3a2418, roughness:0.9 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: G.charGender === "girl" ? 0x6a3a18 : 0x3a2418, roughness:0.9 });
   const eyeMat = new THREE.MeshStandardMaterial({ color:0x1a1a2a });
 
+  // Badan
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, 0.5, 6, 10), shirtMat);
   torso.position.y = 1.15; torso.castShadow = true;
-  player.add(torso); playerParts.torso = torso;
+  group.add(torso); parts.torso = torso;
 
+  // Kepala
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 16, 16), skinMat);
   head.position.y = 1.85; head.castShadow = true;
-  player.add(head); playerParts.head = head;
+  group.add(head); parts.head = head;
 
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12, 0, Math.PI*2, 0, Math.PI*0.6), hairMat);
-  hair.position.y = 1.92;
-  player.add(hair);
+  // Rambut / Hijab
+  if (G.charGender === "girl") {
+    const hijab = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 16), new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.9 }));
+    hijab.position.y = 1.85;
+    hijab.scale.set(1, 1.1, 1.05);
+    hijab.castShadow = true;
+    group.add(hijab);
+    // Wajah terbuka
+    const face = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16, 0, Math.PI, Math.PI*0.2, Math.PI*0.6), skinMat);
+    face.position.set(0, 1.83, 0.15);
+    group.add(face);
+  } else {
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12, 0, Math.PI*2, 0, Math.PI*0.6), hairMat);
+    hair.position.y = 1.92;
+    group.add(hair);
+  }
 
+  // Mata
   for (const ex of [-0.13, 0.13]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), eyeMat);
     eye.position.set(ex, 1.88, 0.32);
-    player.add(eye);
+    group.add(eye);
   }
 
+  // Topi
+  parts.hatGroup = new THREE.Group();
+  parts.hatGroup.position.y = 2.05;
+  group.add(parts.hatGroup);
+  updateHatVisual(parts.hatGroup, G.hatType);
+
+  // Tangan
   const armGeo = new THREE.CapsuleGeometry(0.12, 0.42, 4, 8);
-  playerParts.armL = new THREE.Group();
+  parts.armL = new THREE.Group();
   const armL = new THREE.Mesh(armGeo, shirtMat); armL.position.y = -0.32; armL.castShadow = true;
-  playerParts.armL.add(armL); playerParts.armL.position.set(-0.44, 1.45, 0);
-  player.add(playerParts.armL);
+  parts.armL.add(armL); parts.armL.position.set(-0.44, 1.45, 0);
+  group.add(parts.armL);
 
-  playerParts.armR = new THREE.Group();
+  parts.armR = new THREE.Group();
   const armR = new THREE.Mesh(armGeo, shirtMat); armR.position.y = -0.32; armR.castShadow = true;
-  playerParts.armR.add(armR); playerParts.armR.position.set(0.44, 1.45, 0);
-  player.add(playerParts.armR);
+  parts.armR.add(armR); parts.armR.position.set(0.44, 1.45, 0);
+  group.add(parts.armR);
 
+  // Kaki
   const legGeo = new THREE.CapsuleGeometry(0.14, 0.44, 4, 8);
-  playerParts.legL = new THREE.Group();
+  parts.legL = new THREE.Group();
   const legL = new THREE.Mesh(legGeo, pantsMat); legL.position.y = -0.34; legL.castShadow = true;
-  playerParts.legL.add(legL);
+  parts.legL.add(legL);
   const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.26,0.14,0.36), shoeMat);
   shoeL.position.set(0, -0.62, 0.08); shoeL.castShadow = true;
-  playerParts.legL.add(shoeL);
-  playerParts.legL.position.set(-0.18, 0.75, 0);
-  player.add(playerParts.legL);
+  parts.legL.add(shoeL);
+  parts.legL.position.set(-0.18, 0.75, 0);
+  group.add(parts.legL);
 
-  playerParts.legR = new THREE.Group();
+  parts.legR = new THREE.Group();
   const legR = new THREE.Mesh(legGeo, pantsMat); legR.position.y = -0.34; legR.castShadow = true;
-  playerParts.legR.add(legR);
+  parts.legR.add(legR);
   const shoeR = new THREE.Mesh(new THREE.BoxGeometry(0.26,0.14,0.36), shoeMat);
   shoeR.position.set(0, -0.62, 0.08); shoeR.castShadow = true;
-  playerParts.legR.add(shoeR);
-  playerParts.legR.position.set(0.18, 0.75, 0);
-  player.add(playerParts.legR);
+  parts.legR.add(shoeR);
+  parts.legR.position.set(0.18, 0.75, 0);
+  group.add(parts.legR);
 
+  return { group, parts };
+}
+
+function updateHatVisual(hatGroup, type) {
+  hatGroup.clear();
+  const hatMat = new THREE.MeshStandardMaterial({ color:0xffd54a, roughness:0.6 });
+  const brimMat = new THREE.MeshStandardMaterial({ color:0x333333, roughness:0.8 });
+
+  if (type === 1) { // Topi Baseball
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12, 0, Math.PI*2, 0, Math.PI/2), hatMat);
+    hatGroup.add(cap);
+    const brim = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.4), hatMat);
+    brim.position.set(0, 0, 0.35);
+    hatGroup.add(brim);
+  } else if (type === 2) { // Beanie
+    const beanie = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 12, 0, Math.PI*2, 0, Math.PI*0.6), new THREE.MeshStandardMaterial({ color:0xff4a7a }));
+    hatGroup.add(beanie);
+    const pompom = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), new THREE.MeshStandardMaterial({ color:0xffffff }));
+    pompom.position.y = 0.4;
+    hatGroup.add(pompom);
+  } else if (type === 3) { // Topi Warna-warni
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.3, 8), new THREE.MeshStandardMaterial({ color:0x3ee07f }));
+    base.position.y = 0.2; hatGroup.add(base);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.05, 8), new THREE.MeshStandardMaterial({ color:0xa87dff }));
+    top.position.y = 0.35; hatGroup.add(top);
+  } else if (type === 4) { // Headband
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.05, 8, 20), new THREE.MeshStandardMaterial({ color:0x3a8ae0 }));
+    band.rotation.x = Math.PI/2;
+    band.position.y = 0.15;
+    hatGroup.add(band);
+  }
+}
+
+function createMainPlayer() {
+  const result = buildCharacter(true);
+  player = result.group;
+  playerParts = result.parts;
+  player.position.set(0, 0, 0);
   scene.add(player);
 }
 
+function rebuildMainPlayer() {
+  scene.remove(player);
+  createMainPlayer();
+  const saveY = player.position.y;
+  player.position.set(lanes[currentLane], saveY, 0);
+}
+
+/* ---------- CUSTOM PREVIEW SCENE ---------- */
+function initCustomPreview() {
+  customScene = new THREE.Scene();
+  customScene.background = new THREE.Color(0x0a1226); // Sesuai CSS background
+  
+  customCamera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 100);
+  customCamera.position.set(0, 1.5, 4.5);
+  customCamera.lookAt(0, 1.2, 0);
+
+  customRenderer = new THREE.WebGLRenderer({ alpha: true, antialias:true });
+  customRenderer.setSize(window.innerWidth, window.innerHeight);
+  customRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  customRenderer.shadowMap.enabled = true;
+  $("customCanvasContainer").appendChild(customRenderer.domElement);
+
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x334466, 1.2);
+  customScene.add(hemi);
+  const dir = new THREE.DirectionalLight(0xffffff, 1.5);
+  dir.position.set(2, 5, 3);
+  dir.castShadow = true;
+  customScene.add(dir);
+  
+  // Panggung bulat
+  const stage = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.5, 1.5, 0.2, 32),
+    new THREE.MeshStandardMaterial({ color: 0x1a2b4d, emissive:0x112244, roughness:0.5 })
+  );
+  stage.position.y = -0.1;
+  stage.receiveShadow = true;
+  customScene.add(stage);
+
+  rebuildCustomPreview();
+}
+
+function rebuildCustomPreview() {
+  if (customPlayerGroup) customScene.remove(customPlayerGroup);
+  const result = buildCharacter(false);
+  customPlayerGroup = result.group;
+  customPlayerParts = result.parts;
+  customScene.add(customPlayerGroup);
+}
+
+function animateCustomPreview() {
+  if (!customScreen.classList.contains("active")) return;
+  requestAnimationFrame(animateCustomPreview);
+  customAnimTime += 0.05;
+  
+  // Animasi goyang lucu
+  if (customPlayerGroup) {
+    customPlayerGroup.rotation.y = Math.sin(customAnimTime * 0.5) * 0.3;
+    customPlayerParts.armL.rotation.z = Math.sin(customAnimTime) * 0.1;
+    customPlayerParts.armR.rotation.z = -Math.sin(customAnimTime) * 0.1;
+    customPlayerGroup.position.y = Math.sin(customAnimTime * 2) * 0.05;
+  }
+  customRenderer.render(customScene, customCamera);
+}
+
+/* ---------- CUSTOMIZATION LOGIC ---------- */
+$("customBtn").addEventListener("click", () => {
+  menuScreen.classList.remove("active");
+  customScreen.classList.add("active");
+  rebuildCustomPreview();
+  animateCustomPreview();
+});
+
+document.querySelectorAll(".custom-tab").forEach(tab => {
+  tab.addEventListener("click", (e) => {
+    document.querySelectorAll(".custom-tab").forEach(t => t.classList.remove("active"));
+    e.target.classList.add("active");
+    
+    $("tabChar").style.display = "none";
+    $("tabCloth").style.display = "none";
+    $("tabHat").style.display = "none";
+    
+    $(e.target.dataset.tab).style.display = "flex";
+  });
+});
+
+$("tabChar").querySelectorAll(".item-btn").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    $("tabChar").querySelectorAll(".item-btn").forEach(b => b.classList.remove("active"));
+    e.currentTarget.classList.add("active");
+    G.charGender = e.currentTarget.dataset.val;
+    rebuildCustomPreview();
+  });
+});
+
+$("tabCloth").querySelectorAll(".item-btn").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    $("tabCloth").querySelectorAll(".item-btn").forEach(b => b.classList.remove("active"));
+    e.currentTarget.classList.add("active");
+    const colors = ["#3a8ae0", "#ff4a7a", "#3ee07f", "#ffd54a", "#a87dff"];
+    G.clothColor = colors[parseInt(e.currentTarget.dataset.val)];
+    rebuildCustomPreview();
+  });
+});
+
+$("tabHat").querySelectorAll(".item-btn").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    $("tabHat").querySelectorAll(".item-btn").forEach(b => b.classList.remove("active"));
+    e.currentTarget.classList.add("active");
+    G.hatType = parseInt(e.currentTarget.dataset.val);
+    rebuildCustomPreview();
+  });
+});
+
+$("confirmCustomBtn").addEventListener("click", () => {
+  customScreen.classList.remove("active");
+  menuScreen.classList.add("active");
+  rebuildMainPlayer(); // Terapkan ke karakter game
+});
+
+
+/* ---------- GAME LOGIC ---------- */
 function spawnObstacle() {
   const lane = Math.floor(Math.random()*3);
   const typeRoll = Math.random();
@@ -596,7 +801,6 @@ function resetGameState() {
   G.lives = 3; G.gameScore = 0; G.coins = 0;
   G.correctAnswers = 0; G.wrongAnswers = 0; G.answeredCount = 0;
   G.finished = false; G.paused = false; G.quizActive = false;
-  G.submitting = false; G.submitted = false;
   currentLane = 1; targetX = lanes[1];
   player.position.set(lanes[1], 0, 0);
   playerY = 0; playerVY = 0; isJumping = false; isDucking = false; duckTimer = 0;
@@ -839,7 +1043,7 @@ function doDuck() {
 }
 
 document.addEventListener("keydown", e => {
-  if (G.quizActive) return;
+  if (G.quizActive || customScreen.classList.contains("active")) return;
   const k = e.key.toLowerCase();
   if (k === "a" || e.key === "ArrowLeft") { e.preventDefault(); moveLane(-1); }
   else if (k === "d" || e.key === "ArrowRight") { e.preventDefault(); moveLane(1); }
@@ -855,7 +1059,7 @@ document.addEventListener("touchstart", e => {
 }, { passive:true });
 
 document.addEventListener("touchend", e => {
-  if (G.quizActive) return;
+  if (G.quizActive || customScreen.classList.contains("active")) return;
   const t = e.changedTouches[0];
   const dx = t.clientX - touchStartX;
   const dy = t.clientY - touchStartY;
@@ -879,7 +1083,7 @@ touchBtns.querySelectorAll("button").forEach(b => {
   });
 });
 
-/* ---------- AUDIO (WebAudio Sequencer - Subway Surfers Vibe) ---------- */
+/* ---------- AUDIO ---------- */
 let audioCtx = null;
 let bgmTimer = null;
 let masterGain = null;
@@ -1122,10 +1326,10 @@ function endGameFinished() {
   else motiv = "Jangan menyerah! Pelajari kembali materi Sistem Pencernaan Manusia dan coba lagi! 📚";
   $("resultMotiv").textContent = motiv;
 
-  $("submitMsg").className = "msg";
-  $("submitMsg").textContent = "";
-  $("submitLbBtn").disabled = false;
-  $("submitLbBtn").textContent = "📤 KIRIM NILAI KE LEADERBOARD";
+  $("downloadMsg").className = "msg";
+  $("downloadMsg").textContent = "";
+  $("downloadBtn").disabled = false;
+  $("downloadBtn").textContent = "📥 SIMPAN KARTU HASIL";
 
   hud.classList.add("hidden");
   ctrlHint.classList.add("hidden");
@@ -1153,7 +1357,6 @@ function startGame() {
   resetGameState();
 
   menuScreen.classList.remove("active");
-  lbScreen.classList.remove("active");
   resultScreen.classList.remove("active");
 
   hud.classList.remove("hidden");
@@ -1189,7 +1392,6 @@ function startGameWithExisting() {
   resetGameState();
   menuScreen.classList.remove("active");
   resultScreen.classList.remove("active");
-  lbScreen.classList.remove("active");
   
   hud.classList.remove("hidden");
   ctrlHint.classList.remove("hidden");
@@ -1232,7 +1434,6 @@ function toMenu() {
   ctrlHint.classList.add("hidden");
   touchBtns.classList.add("hidden");
   resultScreen.classList.remove("active");
-  lbScreen.classList.remove("active");
   menuScreen.classList.add("active");
   stopBGM();
   clearWorld();
@@ -1244,115 +1445,48 @@ $("musicSwitch").addEventListener("click", () => {
   if(G.musicOn) { ensureAudio(); startBGM(); } else { stopBGM(); }
 });
 
-$("lbBtn").addEventListener("click", () => {
-  menuScreen.classList.remove("active");
-  lbScreen.classList.add("active");
-  fetchLeaderboard();
-});
-$("lbBack").addEventListener("click", () => {
-  lbScreen.classList.remove("active");
-  menuScreen.classList.add("active");
-});
-$("lbRefresh").addEventListener("click", fetchLeaderboard);
-
-/* ---------- LEADERBOARD ---------- */
-function showLbMsg(text, ok) {
-  const el = $("lbMsg");
-  el.textContent = text;
-  el.className = "msg show " + (ok ? "ok" : "err");
-  setTimeout(() => { el.className = "msg"; }, 4000);
-}
-
-async function fetchLeaderboard() {
-  const list = $("lbList");
-  list.innerHTML = "";
-  if (!supabaseReady) {
-    list.innerHTML = `<div class="lb-empty">Leaderboard online belum terhubung.<br>Silakan konfigurasi Supabase terlebih dahulu.</div>`;
-    return;
-  }
-  list.innerHTML = `<div class="lb-empty">Memuat data...</div>`;
-  try {
-    const { data, error } = await supabaseClient
-      .from("leaderboard")
-      .select("*")
-      .order("nilai", { ascending:false })
-      .order("waktu_selesai", { ascending:true })
-      .limit(10);
-    if (error) throw error;
-    if (!data || data.length === 0) {
-      list.innerHTML = `<div class="lb-empty">Belum ada nilai tersimpan. Jadilah yang pertama!</div>`;
-      return;
-    }
-    data.forEach((row, i) => {
-      const rank = i+1;
-      const div = document.createElement("div");
-      div.className = "lb-row" + (rank===1?" top1":rank===2?" top2":rank===3?" top3":"");
-      div.innerHTML = `
-        <div class="lb-rank">${rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank}</div>
-        <div><div class="lb-name">${escapeHtml(row.nama || "-")}</div><div class="lb-class">${escapeHtml(row.kelas || "-")}</div></div>
-        <div class="lb-score">${row.nilai || 0}</div>
-        <div class="lb-correct">✔${row.jawaban_benar || 0}</div>
-      `;
-      list.appendChild(div);
-    });
-  } catch (err) {
-    console.error(err);
-    list.innerHTML = `<div class="lb-empty">Gagal memuat leaderboard.<br>${escapeHtml(err.message || "")}</div>`;
-  }
-}
-
-function escapeHtml(s) {
-  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-async function submitToLeaderboard() {
-  if (G.submitted || G.submitting) return;
-  if (!supabaseReady) {
-    const m = $("submitMsg");
-    m.className = "msg show err";
-    m.textContent = "Leaderboard online belum terhubung. Silakan konfigurasi Supabase terlebih dahulu.";
-    return;
-  }
-  G.submitting = true;
-  const btn = $("submitLbBtn");
+/* ---------- DOWNLOAD KARTU HASIL ---------- */
+$("downloadBtn").addEventListener("click", () => {
+  const btn = $("downloadBtn");
+  const msg = $("downloadMsg");
+  
+  btn.textContent = "Memproses...";
   btn.disabled = true;
-  btn.textContent = "Mengirim...";
+  
+  const btnRow = document.querySelector("#resultCard .btn-row");
+  const originalDisplay = btnRow.style.display;
+  btnRow.style.display = "none";
+  btn.style.display = "none";
 
-  const finalQuizScore = G.correctAnswers * 10;
-  const durasi = Math.round((G.finishTime - G.startTime) / 1000);
-  const payload = {
-    nama: G.studentName,
-    kelas: G.studentClass,
-    nilai: finalQuizScore, 
-    jawaban_benar: G.correctAnswers,
-    jawaban_salah: G.wrongAnswers,
-    skor_game: G.gameScore,
-    koin: G.coins,
-    durasi_detik: durasi,
-    waktu_selesai: new Date().toISOString(),
-    tanggal: new Date().toISOString().slice(0,10)
-  };
-
-  try {
-    const { error } = await supabaseClient.from("leaderboard").insert([payload]);
-    if (error) throw error;
-    G.submitted = true;
-    const m = $("submitMsg");
-    m.className = "msg show ok";
-    m.textContent = "Nilai berhasil disimpan ke leaderboard!";
-    btn.textContent = "✔ TERKIRIM";
-  } catch (err) {
-    console.error(err);
-    const m = $("submitMsg");
-    m.className = "msg show err";
-    m.textContent = "Gagal menyimpan nilai: " + (err.message || "unknown error");
+  html2canvas($("resultCard"), {
+    backgroundColor: "#0e1a33",
+    scale: 2,
+    useCORS: true
+  }).then(canvas => {
+    btnRow.style.display = originalDisplay;
+    btn.style.display = "block";
+    btn.textContent = "📥 SIMPAN KARTU HASIL";
     btn.disabled = false;
-    btn.textContent = "📤 KIRIM NILAI KE LEADERBOARD";
-  } finally {
-    G.submitting = false;
-  }
-}
-$("submitLbBtn").addEventListener("click", submitToLeaderboard);
+
+    const link = document.createElement('a');
+    link.download = `Hasil_DigestiveDash_${G.studentName.replace(/\s+/g, '_')}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    
+    msg.className = "msg show ok";
+    msg.textContent = "Gambar berhasil diunduh! Silakan kirim ke Guru.";
+    setTimeout(() => { msg.className = "msg"; }, 4000);
+  }).catch(err => {
+    console.error(err);
+    btnRow.style.display = originalDisplay;
+    btn.style.display = "block";
+    btn.textContent = "📥 SIMPAN KARTU HASIL";
+    btn.disabled = false;
+    
+    msg.className = "msg show err";
+    msg.textContent = "Gagal menyimpan gambar. Coba screenshot manual saja.";
+  });
+});
 
 /* ---------- RESIZE ---------- */
 window.addEventListener("resize", () => {
@@ -1360,6 +1494,11 @@ window.addEventListener("resize", () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+  if (customRenderer && customCamera) {
+    customCamera.aspect = window.innerWidth / window.innerHeight;
+    customCamera.updateProjectionMatrix();
+    customRenderer.setSize(window.innerWidth, window.innerHeight);
   }
 });
 
@@ -1381,7 +1520,6 @@ function boot() {
     try { localStorage.setItem("dd_class", e.target.value); } catch(_){}
   });
   
-  // Logika Slider Volume
   $("bgmVolume").addEventListener("input", (e) => {
     bgmVolume = parseFloat(e.target.value);
     if (masterGain) {
@@ -1389,7 +1527,6 @@ function boot() {
     }
   });
 
-  // Pastikan Audio Resume saat klik pertama (Kebijakan Browser)
   document.body.addEventListener("click", () => {
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   }, { once: true });
