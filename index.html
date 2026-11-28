@@ -10,7 +10,7 @@
   #gameContainer { position:fixed; inset:0; }
   canvas { display:block; }
 
-  /* ===== HUD (Gaya Subway Surfers) ===== */
+  /* ===== HUD ===== */
   #hud { position:fixed; top:0; left:0; right:0; padding:14px 16px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; z-index:20; transition:opacity 0.3s; font-family:'Arial Black', Impact, sans-serif; }
   .hud-box { background:rgba(10,20,45,.7); border:3px solid #fff; border-radius:15px; padding:8px 14px; font-size:16px; font-weight:900; box-shadow:0 4px 0 rgba(0,0,0,0.3); text-shadow:1px 1px 2px #000; }
   .hud-left { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
@@ -302,9 +302,9 @@ const G = {
 };
 
 const DIFF = {
-  easy:   { speed:14, obstacleGap:34, spawnGap:2.4 },
-  normal: { speed:19, obstacleGap:26, spawnGap:1.9 },
-  hard:   { speed:24, obstacleGap:20, spawnGap:1.4 }
+  easy:   { speed:11, obstacleGap:34, spawnGap:2.4 },  // Durasi lebih lama (kecepatan turun)
+  normal: { speed:15, obstacleGap:26, spawnGap:1.9 },  
+  hard:   { speed:20, obstacleGap:20, spawnGap:1.4 }   
 };
 
 const $ = id => document.getElementById(id);
@@ -327,7 +327,7 @@ let runPhase = 0;
 let obstacles = [];      
 let collectibles = [];   
 let obstacleTimer = 0, coinTimer = 0;
-let gameSpeed = 19;
+let gameSpeed = 15;
 let distance = 0;
 let clock;
 let cameraShake = 0;
@@ -343,7 +343,6 @@ let customAnimTime = 0;
 
 function initThree() {
   scene = new THREE.Scene();
-  // Langit biru cerah
   scene.background = new THREE.Color(0x87CEEB); 
   scene.fog = new THREE.Fog(0x87CEEB, 40, 100);
 
@@ -370,7 +369,6 @@ function initThree() {
   const amb = new THREE.AmbientLight(0xffffff, 0.5);
   scene.add(amb);
 
-  // TANAH (Kuning kecoklatan seperti stasiun)
   const groundGeo = new THREE.PlaneGeometry(60, 400);
   const groundMat = new THREE.MeshStandardMaterial({ color:0xD2B48C, roughness:0.9 });
   const ground = new THREE.Mesh(groundGeo, groundMat);
@@ -382,7 +380,6 @@ function initThree() {
   // REL KERETA (3 Jalur)
   for (let i=0; i<3; i++) {
     const lx = lanes[i];
-    // Bantalan Kayu (Sleepers)
     for (let z = 10; z > -200; z -= 3) {
       const sleeper = new THREE.Mesh(
         new THREE.BoxGeometry(2.2, 0.2, 0.6),
@@ -392,7 +389,6 @@ function initThree() {
       sleeper.receiveShadow = true;
       scene.add(sleeper);
     }
-    // Rel Baja
     for (let side of [-0.6, 0.6]) {
       const rail = new THREE.Mesh(
         new THREE.BoxGeometry(0.1, 0.15, 400),
@@ -408,7 +404,7 @@ function initThree() {
   for (const side of [-1, 1]) {
     const sw = new THREE.Mesh(
       new THREE.BoxGeometry(10, 0.5, 400),
-      new THREE.MeshStandardMaterial({ color:0x3a9a3a, roughness:0.9 }) // Rumput hijau
+      new THREE.MeshStandardMaterial({ color:0x3a9a3a, roughness:0.9 })
     );
     sw.position.set(side*8.5, 0.25, -150);
     sw.receiveShadow = true;
@@ -422,12 +418,9 @@ function initThree() {
     scene.add(curb);
   }
 
-  // LINGKUNGAN (Gedung, Pohon, Lampu)
   for (let i=0;i<30;i++){
     const side = i%2===0 ? -1 : 1;
     const z = 0 - i*14;
-    
-    // Gedung berwarna cerah
     const h = 8 + Math.random()*15;
     const w = 4 + Math.random()*4;
     const bGeo = new THREE.BoxGeometry(w, h, w);
@@ -438,7 +431,6 @@ function initThree() {
     b.castShadow = true; b.receiveShadow = true;
     scene.add(b);
 
-    // Jendela
     const winMat = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffffcc, emissiveIntensity:0.5 });
     for (let wy=0; wy<Math.floor(h/3); wy++){
       const win = new THREE.Mesh(new THREE.BoxGeometry(w*0.6, 1, 0.1), winMat);
@@ -446,7 +438,6 @@ function initThree() {
       scene.add(win);
     }
     
-    // Pohon
     if (i%2 === 0) {
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.3,2,6), new THREE.MeshStandardMaterial({color:0x8B4513}));
       trunk.position.set(side*7.5, 1, z-5);
@@ -473,17 +464,14 @@ function buildCharacter(isMain) {
   const hairMat = new THREE.MeshStandardMaterial({ color: G.charGender === "girl" ? 0x6a3a18 : 0x3a2418, roughness:0.9 });
   const eyeMat = new THREE.MeshStandardMaterial({ color:0x1a1a2a });
 
-  // Badan
   const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 0.5, 6, 10), shirtMat);
   torso.position.y = 1.15; torso.castShadow = true;
   group.add(torso); parts.torso = torso;
 
-  // Kepala
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 16), skinMat);
   head.position.y = 1.85; head.castShadow = true;
   group.add(head); parts.head = head;
 
-  // Rambut / Hijab
   if (G.charGender === "girl") {
     const hijab = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.9 }));
     hijab.position.y = 1.85;
@@ -496,26 +484,22 @@ function buildCharacter(isMain) {
     group.add(hair);
   }
 
-  // Mata (Menghadap ke depan karakter)
   for (const ex of [-0.12, 0.12]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), eyeMat);
     eye.position.set(ex, 1.88, 0.3);
     group.add(eye);
   }
   
-  // Mulut
   const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.02, 8, 12, Math.PI), new THREE.MeshStandardMaterial({color:0xcc3333}));
   mouth.rotation.x = Math.PI; 
   mouth.position.set(0, 1.72, 0.33);
   group.add(mouth);
 
-  // Topi
   parts.hatGroup = new THREE.Group();
   parts.hatGroup.position.y = 2.05;
   group.add(parts.hatGroup);
   updateHatVisual(parts.hatGroup, G.hatType);
 
-  // Tangan
   const armGeo = new THREE.CapsuleGeometry(0.1, 0.4, 4, 8);
   parts.armL = new THREE.Group();
   const armL = new THREE.Mesh(armGeo, shirtMat); armL.position.y = -0.3; armL.castShadow = true;
@@ -527,7 +511,6 @@ function buildCharacter(isMain) {
   parts.armR.add(armR); parts.armR.position.set(0.42, 1.45, 0);
   group.add(parts.armR);
 
-  // Kaki
   const legGeo = new THREE.CapsuleGeometry(0.12, 0.4, 4, 8);
   parts.legL = new THREE.Group();
   const legL = new THREE.Mesh(legGeo, pantsMat); legL.position.y = -0.3; legL.castShadow = true;
@@ -554,24 +537,24 @@ function updateHatVisual(hatGroup, type) {
   hatGroup.clear();
   const hatMat = new THREE.MeshStandardMaterial({ color:0xffd54a, roughness:0.6 });
   
-  if (type === 1) { // Topi Baseball
+  if (type === 1) { 
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.37, 12, 12, 0, Math.PI*2, 0, Math.PI/2), hatMat);
     hatGroup.add(cap);
     const brim = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.4), hatMat);
     brim.position.set(0, 0, 0.35);
     hatGroup.add(brim);
-  } else if (type === 2) { // Beanie
+  } else if (type === 2) { 
     const beanie = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12, 0, Math.PI*2, 0, Math.PI*0.6), new THREE.MeshStandardMaterial({ color:0xff4a7a }));
     hatGroup.add(beanie);
     const pompom = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), new THREE.MeshStandardMaterial({ color:0xffffff }));
     pompom.position.y = 0.4;
     hatGroup.add(pompom);
-  } else if (type === 3) { // Topi Warna-warni
+  } else if (type === 3) { 
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.3, 8), new THREE.MeshStandardMaterial({ color:0x3ee07f }));
     base.position.y = 0.2; hatGroup.add(base);
     const top = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.05, 8), new THREE.MeshStandardMaterial({ color:0xa87dff }));
     top.position.y = 0.35; hatGroup.add(top);
-  } else if (type === 4) { // Headband
+  } else if (type === 4) { 
     const band = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.05, 8, 20), new THREE.MeshStandardMaterial({ color:0x3a8ae0 }));
     band.rotation.x = Math.PI/2;
     band.position.y = 0.15;
@@ -583,7 +566,6 @@ function createMainPlayer() {
   const result = buildCharacter(true);
   player = result.group;
   playerParts = result.parts;
-  // KARAKTER MENGHADAP JAUH DARI KAMERA (Berputar 180 derajat)
   player.rotation.y = Math.PI; 
   player.position.set(0, 0, 0);
   scene.add(player);
@@ -618,7 +600,6 @@ function initCustomPreview() {
   dir.castShadow = true;
   customScene.add(dir);
   
-  // Panggung bulat
   const stage = new THREE.Mesh(
     new THREE.CylinderGeometry(1.5, 1.5, 0.2, 32),
     new THREE.MeshStandardMaterial({ color: 0x1a2b4d, emissive:0x112244, roughness:0.5 })
@@ -713,10 +694,10 @@ function spawnObstacle() {
   const lane = Math.floor(Math.random()*3);
   const typeRoll = Math.random();
   let type, mesh, y = 0;
-  const z = -80; // Spawn jauh di depan
+  const z = -80; 
 
   if (typeRoll < 0.35) {
-    type = "low"; // Rintangan Pendek (Harus Lompat)
+    type = "low"; 
     mesh = new THREE.Group();
     const base = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.8, 0.8), new THREE.MeshStandardMaterial({ color:0xff8a3a, roughness:0.5 }));
     base.position.y = 0.4; base.castShadow = true; base.receiveShadow = true;
@@ -725,7 +706,7 @@ function spawnObstacle() {
     stripe.position.y = 0.6;
     mesh.add(stripe);
   } else if (typeRoll < 0.6) {
-    type = "high"; // Rintangan Tinggi (Harus Merunduk)
+    type = "high"; 
     mesh = new THREE.Group();
     const bar = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.8, 0.5), new THREE.MeshStandardMaterial({ color:0xff4a7a }));
     bar.position.y = 2.0; bar.castShadow = true;
@@ -736,14 +717,13 @@ function spawnObstacle() {
       mesh.add(pole);
     }
   } else if (typeRoll < 0.85) {
-    type = "blocker"; // Palang Perlintasan
+    type = "blocker"; 
     mesh = new THREE.Group();
     for(let i=0; i<2; i++){
         const board = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.2, 0.2), new THREE.MeshStandardMaterial({ color:0xffffff }));
         board.position.y = 0.6 + i*1.2; board.position.z = 0;
         board.castShadow = true;
         mesh.add(board);
-        // Garis merah
         for(let j=0; j<3; j++){
             const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.2, 0.22), new THREE.MeshStandardMaterial({ color:0xff0000 }));
             stripe.position.set(-0.6 + j*0.6, 0.6 + i*1.2, 0);
@@ -752,12 +732,11 @@ function spawnObstacle() {
     }
     y = 1.2;
   } else {
-    type = "train"; // Kereta
+    type = "train"; 
     mesh = new THREE.Group();
     const car = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.0, 6.0), new THREE.MeshStandardMaterial({ color:0xe74c3c, roughness:0.4, metalness:0.3 }));
     car.position.y = 1.5; car.castShadow = true;
     mesh.add(car);
-    // Jendela Kereta
     const winMat = new THREE.MeshStandardMaterial({ color:0x87CEEB, metalness:0.8, roughness:0.1 });
     for(let k=0; k<3; k++){
         const win = new THREE.Mesh(new THREE.BoxGeometry(1.8,0.8,0.1), winMat);
@@ -947,18 +926,21 @@ function updateGame(dt) {
 
   obstacleTimer += dt;
   coinTimer += dt;
+  // Rintangan lebih padat
   if (obstacleTimer > cfg.spawnGap) {
     obstacleTimer = 0;
     spawnObstacle();
-    if (Math.random() < 0.5) spawnObstacle();
+    if (Math.random() < 0.7) spawnObstacle(); 
   }
-  if (coinTimer > 0.9) {
+  // Koin lebih sering muncul
+  if (coinTimer > 0.7) {
     coinTimer = 0;
     spawnCoin();
-    if (Math.random() < 0.5) spawnCoin();
+    if (Math.random() < 0.6) spawnCoin(); 
   }
 
-  const triggerDist = 60 + G.answeredCount * 55;
+  // JARAK KUIS DIPERPANJANG (Durasi main lebih lama)
+  const triggerDist = 180 + G.answeredCount * 130;
   if (!G.quizActive && G.answeredCount < 10 && distance > triggerDist) {
     openQuiz();
   }
@@ -1003,7 +985,7 @@ function updateVisuals(dt) {
       playerParts.legR.rotation.x = -swing;
       playerParts.armL.rotation.x = -swing * 0.9;
       playerParts.armR.rotation.x = swing * 0.9;
-      player.position.y = Math.abs(Math.sin(runPhase * 2)) * 0.12; // Bouncing
+      player.position.y = Math.abs(Math.sin(runPhase * 2)) * 0.12; 
     }
 
     if (isDucking) {
@@ -1024,7 +1006,7 @@ function updateVisuals(dt) {
     targetLean = -xDiff * 0.3;
     currentLean += (targetLean - currentLean) * Math.min(1, dt*10);
     player.rotation.z = currentLean;
-    player.rotation.y = Math.PI + (currentLean * 0.2); // Menghadap depan + noleh sedikit
+    player.rotation.y = Math.PI + (currentLean * 0.2); 
 
     player.scale.y += (squashStretch - player.scale.y) * Math.min(1, dt*15);
     player.scale.x = 1 / Math.sqrt(player.scale.y);
@@ -1033,13 +1015,10 @@ function updateVisuals(dt) {
 
   if (camera) {
     const shake = cameraShake > 0 ? (Math.random()-0.5)*cameraShake*0.2 : 0;
-    // Kamera di belakang dan sedikit di atas
     camera.position.x += (player.position.x * 0.5 - camera.position.x) * Math.min(1, dt*5);
     camera.position.y += (4.5 + playerY*0.3 - camera.position.y) * Math.min(1, dt*5);
     camera.position.z = 8.5 + shake;
     if (cameraShake > 0) cameraShake -= dt * 2;
-    
-    // Pandangan kamera ke depan lintasan
     camera.lookAt(player.position.x*0.5, 1.8, -10);
   }
 }
