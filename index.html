@@ -22,19 +22,18 @@
   #progressHud { color:#5fd0ff; font-size:13px; }
 
   /* ===== QUIZ PANEL ===== */
-#quizPanel { position:fixed; inset:0; background:rgba(5,10,25,.85); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:60; padding:16px; opacity:0; pointer-events:none; transition:opacity 0.3s ease; }
-#quizPanel.active { opacity:1; pointer-events:auto; }
-.quiz-card { width:min(680px,100%); max-height: 90vh; display: flex; flex-direction: column; background:linear-gradient(160deg,#12203f,#0a1226); border:3px solid #5fd0ff; border-radius:20px; padding:22px; box-shadow:0 20px 60px rgba(0,0,0,.6); transform:translateY(20px); transition:transform 0.3s ease; }
-#quizPanel.active .quiz-card { transform:translateY(0); }
-.quiz-content { overflow-y: auto; flex-grow: 1; padding-right: 5px; margin-bottom: 10px; }
-.quiz-content::-webkit-scrollbar { width: 6px; }
-.quiz-content::-webkit-scrollbar-thumb { background: #5fd0ff; border-radius: 10px; }
-.quiz-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-shrink: 0; }
-.quiz-next { flex-shrink: 0; margin-top: 0; }
+  #quizPanel { position:fixed; inset:0; background:rgba(5,10,25,.85); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:60; padding:16px; opacity:0; pointer-events:none; transition:opacity 0.3s ease; }
+  #quizPanel.active { opacity:1; pointer-events:auto; }
+  .quiz-card { width:min(680px,100%); max-height: 85vh; display: flex; flex-direction: column; background:linear-gradient(160deg,#12203f,#0a1226); border:3px solid #5fd0ff; border-radius:20px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,.6); transform:translateY(20px); transition:transform 0.3s ease; }
+  #quizPanel.active .quiz-card { transform:translateY(0); }
+  .quiz-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-shrink: 0; }
   .quiz-num { background:#3a8ae0; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:800; }
+  .quiz-content { overflow-y: auto; flex-grow: 1; padding-right: 8px; margin-bottom: 12px; touch-action: pan-y; }
+  .quiz-content::-webkit-scrollbar { width: 6px; }
+  .quiz-content::-webkit-scrollbar-thumb { background: #5fd0ff; border-radius:10px; }
   .quiz-question { font-size:16px; line-height:1.5; margin-bottom:16px; font-weight:600; }
   .quiz-options { display:grid; gap:10px; }
-  .quiz-opt { background:#1a2b4d; border:2px solid #2b4a7a; color:#eaf3ff; padding:12px 16px; border-radius:12px; font-size:15px; text-align:left; cursor:pointer; transition:all .15s; font-weight:600; }
+  .quiz-opt { background:#1a2b4d; border:2px solid #2b4a7a; color:#eaf3ff; padding:12px 16px; border-radius:12px; font-size:14px; text-align:left; cursor:pointer; transition:all .15s; font-weight:600; }
   .quiz-opt:hover { background:#24406e; border-color:#5fa8e0; transform:translateY(-1px); }
   .quiz-opt.correct { background:#1e6b3a; border-color:#3ee07f; }
   .quiz-opt.wrong { background:#6b1e2a; border-color:#ff5b7a; }
@@ -44,7 +43,7 @@
   .quiz-feedback.ok { background:rgba(30,107,58,.35); border:1px solid #3ee07f; }
   .quiz-feedback.no { background:rgba(107,30,42,.35); border:1px solid #ff5b7a; }
   .quiz-feedback b { color:#ffe08a; }
-  .quiz-next { margin-top:14px; width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg,#ffb020,#ff7a00); color:#1a1200; font-weight:900; font-size:16px; cursor:pointer; display:none; }
+  .quiz-next { flex-shrink: 0; margin-top:0; width:100%; padding:14px; border:none; border-radius:12px; background:linear-gradient(135deg,#ffb020,#ff7a00); color:#1a1200; font-weight:900; font-size:16px; cursor:pointer; display:none; }
   .quiz-next.show { display:block; }
   .quiz-next:hover { filter:brightness(1.1); }
 
@@ -162,9 +161,13 @@
       <span class="quiz-num" id="quizNum">Soal 1 / 10</span>
       <span style="font-size:12px;color:#8fb8dd;">Jawab dengan tepat!</span>
     </div>
-    <div class="quiz-question" id="quizQuestion"></div>
-    <div class="quiz-options" id="quizOptions"></div>
-    <div class="quiz-feedback" id="quizFeedback"></div>
+    
+    <div class="quiz-content">
+      <div class="quiz-question" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+    
     <button class="quiz-next" id="quizNext">LANJUT</button>
   </div>
 </div>
@@ -217,12 +220,10 @@
 
   <div class="custom-ui" style="justify-content:flex-end;">
     <div class="custom-bottom">
-      <!-- Konten Tab Karakter -->
       <div id="tabChar" class="item-list">
         <button class="item-btn active" data-val="boy">👦 Cowok</button>
         <button class="item-btn" data-val="girl">👧 Cewek</button>
       </div>
-      <!-- Konten Tab Baju -->
       <div id="tabCloth" class="item-list" style="display:none;">
         <button class="item-btn active" data-val="0"><div class="item-color" style="background:#3a8ae0;"></div></button>
         <button class="item-btn" data-val="1"><div class="item-color" style="background:#ff4a7a;"></div></button>
@@ -230,7 +231,6 @@
         <button class="item-btn" data-val="3"><div class="item-color" style="background:#ffd54a;"></div></button>
         <button class="item-btn" data-val="4"><div class="item-color" style="background:#a87dff;"></div></button>
       </div>
-      <!-- Konten Tab Topi -->
       <div id="tabHat" class="item-list" style="display:none;">
         <button class="item-btn active" data-val="0">❌</button>
         <button class="item-btn" data-val="1">🧢<br><span style="font-size:9px; color:#fff;">Cap</span></button>
@@ -306,9 +306,9 @@ const G = {
 };
 
 const DIFF = {
-  easy:   { speed:11, obstacleGap:34, spawnGap:2.4 },  // Durasi lebih lama (kecepatan turun)
-  normal: { speed:15, obstacleGap:26, spawnGap:1.9 },  
-  hard:   { speed:20, obstacleGap:20, spawnGap:1.4 }   
+  easy:   { speed:11, obstacleGap:34, spawnGap:2.4 },
+  normal: { speed:15, obstacleGap:26, spawnGap:1.9 },
+  hard:   { speed:20, obstacleGap:20, spawnGap:1.4 }
 };
 
 const $ = id => document.getElementById(id);
@@ -330,6 +330,7 @@ let isJumping = false, isDucking = false, duckTimer = 0;
 let runPhase = 0;
 let obstacles = [];      
 let collectibles = [];   
+let environment = []; 
 let obstacleTimer = 0, coinTimer = 0;
 let gameSpeed = 15;
 let distance = 0;
@@ -338,6 +339,7 @@ let cameraShake = 0;
 let particles = [];
 let targetLean = 0, currentLean = 0;
 let squashStretch = 1;
+let landTimer = 0;
 
 /* ---------- THREE.JS CUSTOM PREVIEW SETUP ---------- */
 let customScene, customCamera, customRenderer;
@@ -381,45 +383,26 @@ function initThree() {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // REL KERETA (3 Jalur)
+  const groundGroup = new THREE.Group();
+  scene.add(groundGroup);
+
+  for (const side of [-1, 1]) {
+    const sw = new THREE.Mesh(new THREE.BoxGeometry(10, 0.5, 400), new THREE.MeshStandardMaterial({ color:0x3a9a3a, roughness:0.9 }));
+    sw.position.set(side*8.5, 0.25, -150); sw.receiveShadow = true; groundGroup.add(sw);
+    const curb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 400), new THREE.MeshStandardMaterial({ color:0xcccccc }));
+    curb.position.set(side*3.8, 0.3, -150); groundGroup.add(curb);
+  }
+
   for (let i=0; i<3; i++) {
     const lx = lanes[i];
     for (let z = 10; z > -200; z -= 3) {
-      const sleeper = new THREE.Mesh(
-        new THREE.BoxGeometry(2.2, 0.2, 0.6),
-        new THREE.MeshStandardMaterial({ color:0x8B4513, roughness:0.9 })
-      );
-      sleeper.position.set(lx, 0.1, z);
-      sleeper.receiveShadow = true;
-      scene.add(sleeper);
+      const sleeper = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.2, 0.6), new THREE.MeshStandardMaterial({ color:0x8B4513, roughness:0.9 }));
+      sleeper.position.set(lx, 0.1, z); sleeper.receiveShadow = true; groundGroup.add(sleeper);
     }
     for (let side of [-0.6, 0.6]) {
-      const rail = new THREE.Mesh(
-        new THREE.BoxGeometry(0.1, 0.15, 400),
-        new THREE.MeshStandardMaterial({ color:0xaaaaaa, metalness:0.8, roughness:0.3 })
-      );
-      rail.position.set(lx + side, 0.25, -150);
-      rail.receiveShadow = true;
-      scene.add(rail);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.15, 400), new THREE.MeshStandardMaterial({ color:0xaaaaaa, metalness:0.8, roughness:0.3 }));
+      rail.position.set(lx + side, 0.25, -150); rail.receiveShadow = true; groundGroup.add(rail);
     }
-  }
-
-  // TROTOAR / RUMPUT PINGGIR
-  for (const side of [-1, 1]) {
-    const sw = new THREE.Mesh(
-      new THREE.BoxGeometry(10, 0.5, 400),
-      new THREE.MeshStandardMaterial({ color:0x3a9a3a, roughness:0.9 })
-    );
-    sw.position.set(side*8.5, 0.25, -150);
-    sw.receiveShadow = true;
-    scene.add(sw);
-    
-    const curb = new THREE.Mesh(
-      new THREE.BoxGeometry(0.5, 0.6, 400),
-      new THREE.MeshStandardMaterial({ color:0xcccccc })
-    );
-    curb.position.set(side*3.8, 0.3, -150);
-    scene.add(curb);
   }
 
   for (let i=0;i<30;i++){
@@ -431,28 +414,25 @@ function initThree() {
     const colors = [0xff6b6b, 0xffd54a, 0x4ecdc4, 0x5fa8e0, 0xff9f43];
     const bMat = new THREE.MeshStandardMaterial({ color: colors[i%colors.length], roughness:0.6 });
     const b = new THREE.Mesh(bGeo, bMat);
-    b.position.set(side*(12 + Math.random()*4), h/2, z);
-    b.castShadow = true; b.receiveShadow = true;
-    scene.add(b);
+    b.position.set(side*(12 + Math.random()*4), h/2, z); b.castShadow = true; b.receiveShadow = true;
+    groundGroup.add(b);
 
     const winMat = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffffcc, emissiveIntensity:0.5 });
     for (let wy=0; wy<Math.floor(h/3); wy++){
       const win = new THREE.Mesh(new THREE.BoxGeometry(w*0.6, 1, 0.1), winMat);
       win.position.set(b.position.x, 2 + wy*3, z + w/2 + 0.05);
-      scene.add(win);
+      groundGroup.add(win);
     }
     
     if (i%2 === 0) {
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.3,2,6), new THREE.MeshStandardMaterial({color:0x8B4513}));
-      trunk.position.set(side*7.5, 1, z-5);
-      scene.add(trunk);
+      trunk.position.set(side*7.5, 1, z-5); groundGroup.add(trunk);
       const crown = new THREE.Mesh(new THREE.SphereGeometry(1.5,8,8), new THREE.MeshStandardMaterial({color:0x2ecc71}));
-      crown.position.set(side*7.5, 3, z-5);
-      crown.castShadow = true;
-      scene.add(crown);
+      crown.position.set(side*7.5, 3, z-5); crown.castShadow = true; groundGroup.add(crown);
     }
   }
 
+  environment.push(groundGroup);
   createMainPlayer();
   initCustomPreview();
 }
@@ -478,42 +458,33 @@ function buildCharacter(isMain) {
 
   if (G.charGender === "girl") {
     const hijab = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.9 }));
-    hijab.position.y = 1.85;
-    hijab.scale.set(1, 1.1, 1.05);
-    hijab.castShadow = true;
+    hijab.position.y = 1.85; hijab.scale.set(1, 1.1, 1.05); hijab.castShadow = true;
     group.add(hijab);
   } else {
     const hair = new THREE.Mesh(new THREE.SphereGeometry(0.37, 12, 12, 0, Math.PI*2, 0, Math.PI*0.6), hairMat);
-    hair.position.y = 1.92;
-    group.add(hair);
+    hair.position.y = 1.92; group.add(hair);
   }
 
   for (const ex of [-0.12, 0.12]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), eyeMat);
-    eye.position.set(ex, 1.88, 0.3);
-    group.add(eye);
+    eye.position.set(ex, 1.88, 0.3); group.add(eye);
   }
   
   const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.02, 8, 12, Math.PI), new THREE.MeshStandardMaterial({color:0xcc3333}));
-  mouth.rotation.x = Math.PI; 
-  mouth.position.set(0, 1.72, 0.33);
-  group.add(mouth);
+  mouth.rotation.x = Math.PI; mouth.position.set(0, 1.72, 0.33); group.add(mouth);
 
   parts.hatGroup = new THREE.Group();
-  parts.hatGroup.position.y = 2.05;
-  group.add(parts.hatGroup);
+  parts.hatGroup.position.y = 2.05; group.add(parts.hatGroup);
   updateHatVisual(parts.hatGroup, G.hatType);
 
   const armGeo = new THREE.CapsuleGeometry(0.1, 0.4, 4, 8);
   parts.armL = new THREE.Group();
   const armL = new THREE.Mesh(armGeo, shirtMat); armL.position.y = -0.3; armL.castShadow = true;
-  parts.armL.add(armL); parts.armL.position.set(-0.42, 1.45, 0);
-  group.add(parts.armL);
+  parts.armL.add(armL); parts.armL.position.set(-0.42, 1.45, 0); group.add(parts.armL);
 
   parts.armR = new THREE.Group();
   const armR = new THREE.Mesh(armGeo, shirtMat); armR.position.y = -0.3; armR.castShadow = true;
-  parts.armR.add(armR); parts.armR.position.set(0.42, 1.45, 0);
-  group.add(parts.armR);
+  parts.armR.add(armR); parts.armR.position.set(0.42, 1.45, 0); group.add(parts.armR);
 
   const legGeo = new THREE.CapsuleGeometry(0.12, 0.4, 4, 8);
   parts.legL = new THREE.Group();
@@ -521,18 +492,14 @@ function buildCharacter(isMain) {
   parts.legL.add(legL);
   const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.22,0.12,0.35), shoeMat);
   shoeL.position.set(0, -0.55, 0.05); shoeL.castShadow = true;
-  parts.legL.add(shoeL);
-  parts.legL.position.set(-0.16, 0.75, 0);
-  group.add(parts.legL);
+  parts.legL.add(shoeL); parts.legL.position.set(-0.16, 0.75, 0); group.add(parts.legL);
 
   parts.legR = new THREE.Group();
   const legR = new THREE.Mesh(legGeo, pantsMat); legR.position.y = -0.3; legR.castShadow = true;
   parts.legR.add(legR);
   const shoeR = new THREE.Mesh(new THREE.BoxGeometry(0.22,0.12,0.35), shoeMat);
   shoeR.position.set(0, -0.55, 0.05); shoeR.castShadow = true;
-  parts.legR.add(shoeR);
-  parts.legR.position.set(0.16, 0.75, 0);
-  group.add(parts.legR);
+  parts.legR.add(shoeR); parts.legR.position.set(0.16, 0.75, 0); group.add(parts.legR);
 
   return { group, parts };
 }
@@ -545,14 +512,12 @@ function updateHatVisual(hatGroup, type) {
     const cap = new THREE.Mesh(new THREE.SphereGeometry(0.37, 12, 12, 0, Math.PI*2, 0, Math.PI/2), hatMat);
     hatGroup.add(cap);
     const brim = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.4), hatMat);
-    brim.position.set(0, 0, 0.35);
-    hatGroup.add(brim);
+    brim.position.set(0, 0, 0.35); hatGroup.add(brim);
   } else if (type === 2) { 
     const beanie = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12, 0, Math.PI*2, 0, Math.PI*0.6), new THREE.MeshStandardMaterial({ color:0xff4a7a }));
     hatGroup.add(beanie);
     const pompom = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), new THREE.MeshStandardMaterial({ color:0xffffff }));
-    pompom.position.y = 0.4;
-    hatGroup.add(pompom);
+    pompom.position.y = 0.4; hatGroup.add(pompom);
   } else if (type === 3) { 
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.3, 8), new THREE.MeshStandardMaterial({ color:0x3ee07f }));
     base.position.y = 0.2; hatGroup.add(base);
@@ -560,9 +525,7 @@ function updateHatVisual(hatGroup, type) {
     top.position.y = 0.35; hatGroup.add(top);
   } else if (type === 4) { 
     const band = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.05, 8, 20), new THREE.MeshStandardMaterial({ color:0x3a8ae0 }));
-    band.rotation.x = Math.PI/2;
-    band.position.y = 0.15;
-    hatGroup.add(band);
+    band.rotation.x = Math.PI/2; band.position.y = 0.15; hatGroup.add(band);
   }
 }
 
@@ -600,17 +563,14 @@ function initCustomPreview() {
   const hemi = new THREE.HemisphereLight(0xffffff, 0x334466, 1.2);
   customScene.add(hemi);
   const dir = new THREE.DirectionalLight(0xffffff, 1.5);
-  dir.position.set(2, 5, 3);
-  dir.castShadow = true;
+  dir.position.set(2, 5, 3); dir.castShadow = true;
   customScene.add(dir);
   
   const stage = new THREE.Mesh(
     new THREE.CylinderGeometry(1.5, 1.5, 0.2, 32),
     new THREE.MeshStandardMaterial({ color: 0x1a2b4d, emissive:0x112244, roughness:0.5 })
   );
-  stage.position.y = -0.1;
-  stage.receiveShadow = true;
-  customScene.add(stage);
+  stage.position.y = -0.1; stage.receiveShadow = true; customScene.add(stage);
 
   rebuildCustomPreview();
 }
@@ -649,11 +609,7 @@ document.querySelectorAll(".custom-tab").forEach(tab => {
   tab.addEventListener("click", (e) => {
     document.querySelectorAll(".custom-tab").forEach(t => t.classList.remove("active"));
     e.target.classList.add("active");
-    
-    $("tabChar").style.display = "none";
-    $("tabCloth").style.display = "none";
-    $("tabHat").style.display = "none";
-    
+    $("tabChar").style.display = "none"; $("tabCloth").style.display = "none"; $("tabHat").style.display = "none";
     $(e.target.dataset.tab).style.display = "flex";
   });
 });
@@ -707,31 +663,25 @@ function spawnObstacle() {
     base.position.y = 0.4; base.castShadow = true; base.receiveShadow = true;
     mesh.add(base);
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.2, 0.82), new THREE.MeshStandardMaterial({ color:0xffffff }));
-    stripe.position.y = 0.6;
-    mesh.add(stripe);
+    stripe.position.y = 0.6; mesh.add(stripe);
   } else if (typeRoll < 0.6) {
     type = "high"; 
     mesh = new THREE.Group();
     const bar = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.8, 0.5), new THREE.MeshStandardMaterial({ color:0xff4a7a }));
-    bar.position.y = 2.0; bar.castShadow = true;
-    mesh.add(bar);
+    bar.position.y = 2.0; bar.castShadow = true; mesh.add(bar);
     for (const sx of [-0.9, 0.9]) {
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,2.0,8), new THREE.MeshStandardMaterial({ color:0xffffff }));
-      pole.position.set(sx, 1.0, 0);
-      mesh.add(pole);
+      pole.position.set(sx, 1.0, 0); mesh.add(pole);
     }
   } else if (typeRoll < 0.85) {
     type = "blocker"; 
     mesh = new THREE.Group();
     for(let i=0; i<2; i++){
         const board = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.2, 0.2), new THREE.MeshStandardMaterial({ color:0xffffff }));
-        board.position.y = 0.6 + i*1.2; board.position.z = 0;
-        board.castShadow = true;
-        mesh.add(board);
+        board.position.y = 0.6 + i*1.2; board.position.z = 0; board.castShadow = true; mesh.add(board);
         for(let j=0; j<3; j++){
             const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.2, 0.22), new THREE.MeshStandardMaterial({ color:0xff0000 }));
-            stripe.position.set(-0.6 + j*0.6, 0.6 + i*1.2, 0);
-            mesh.add(stripe);
+            stripe.position.set(-0.6 + j*0.6, 0.6 + i*1.2, 0); mesh.add(stripe);
         }
     }
     y = 1.2;
@@ -739,13 +689,11 @@ function spawnObstacle() {
     type = "train"; 
     mesh = new THREE.Group();
     const car = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.0, 6.0), new THREE.MeshStandardMaterial({ color:0xe74c3c, roughness:0.4, metalness:0.3 }));
-    car.position.y = 1.5; car.castShadow = true;
-    mesh.add(car);
+    car.position.y = 1.5; car.castShadow = true; mesh.add(car);
     const winMat = new THREE.MeshStandardMaterial({ color:0x87CEEB, metalness:0.8, roughness:0.1 });
     for(let k=0; k<3; k++){
         const win = new THREE.Mesh(new THREE.BoxGeometry(1.8,0.8,0.1), winMat);
-        win.position.set(0, 1.8, 3.01 - k*1.5);
-        mesh.add(win);
+        win.position.set(0, 1.8, 3.01 - k*1.5); mesh.add(win);
     }
     y = 1.5;
   }
@@ -764,8 +712,7 @@ function spawnCoin() {
   if (typeRoll < 0.82) {
     type = "coin";
     mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.1,16), new THREE.MeshStandardMaterial({ color:0xffd54a, emissive:0xffb020, emissiveIntensity:0.6, metalness:0.8, roughness:0.2 }));
-    mesh.rotation.x = Math.PI/2;
-    y = 1.0;
+    mesh.rotation.x = Math.PI/2; y = 1.0;
   } else if (typeRoll < 0.93) {
     type = "star";
     mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.4), new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffd54a, emissiveIntensity:0.8, metalness:0.6, roughness:0.2 }));
@@ -776,8 +723,7 @@ function spawnCoin() {
     y = 1.2;
   }
 
-  mesh.position.set(lanes[lane], y, z);
-  mesh.castShadow = true;
+  mesh.position.set(lanes[lane], y, z); mesh.castShadow = true;
   scene.add(mesh);
   collectibles.push({ mesh, type, lane, taken:false, baseY:y, phase:Math.random()*Math.PI*2 });
 }
@@ -796,9 +742,7 @@ function clearWorld() {
   obstacles.forEach(o => scene.remove(o.mesh));
   collectibles.forEach(c => scene.remove(c.mesh));
   particles.forEach(p => scene.remove(p.mesh));
-  obstacles = [];
-  collectibles = [];
-  particles = [];
+  obstacles = []; collectibles = []; particles = [];
 }
 
 function resetGameState() {
@@ -810,7 +754,7 @@ function resetGameState() {
   playerY = 0; playerVY = 0; isJumping = false; isDucking = false; duckTimer = 0;
   obstacleTimer = 0; coinTimer = 0; distance = 0;
   runPhase = 0;
-  targetLean = 0; currentLean = 0; squashStretch = 1;
+  targetLean = 0; currentLean = 0; squashStretch = 1; landTimer = 0;
   G.startTime = Date.now();
   clearWorld();
   updateHUD();
@@ -852,14 +796,23 @@ function updateGame(dt) {
   gameSpeed = cfg.speed;
   distance += gameSpeed * dt;
 
-  player.position.x += (targetX - player.position.x) * Math.min(1, dt * 14);
+  // Smooth Lane Switching (Easing)
+  player.position.x += (targetX - player.position.x) * Math.min(1, dt * 12);
 
   if (isJumping) {
-    playerVY -= 32 * dt;
+    playerVY -= 35 * dt; // Gravitasi
     playerY += playerVY * dt;
-    if (playerY <= 0) { playerY = 0; playerVY = 0; isJumping = false; squashStretch = 0.6; }
-    else { squashStretch = 1.2; }
-  } else { squashStretch = 1.0; }
+    if (playerY <= 0) { 
+      playerY = 0; playerVY = 0; isJumping = false; 
+      squashStretch = 0.6; landTimer = 0.15; // Efek Squash saat mendarat
+    } else { 
+      squashStretch = 1.2; // Efek Stretch saat di udara
+    }
+  } else { 
+    squashStretch = 1.0; 
+  }
+  
+  if (landTimer > 0) landTimer -= dt;
 
   if (isDucking) {
     duckTimer -= dt;
@@ -871,6 +824,15 @@ function updateGame(dt) {
 
   const move = gameSpeed * dt;
   
+  // Gerakkan lingkungan
+  environment.forEach(env => {
+    env.children.forEach(child => {
+      child.position.z += move;
+      if (child.position.z > 20) child.position.z -= 400;
+    });
+  });
+
+  // Particles
   for(let i=particles.length-1; i>=0; i--){
     const p = particles[i];
     p.life -= dt;
@@ -882,6 +844,7 @@ function updateGame(dt) {
     if(p.life <= 0) { scene.remove(p.mesh); particles.splice(i,1); }
   }
 
+  // Obstacles
   for (let i=obstacles.length-1; i>=0; i--) {
     const o = obstacles[i];
     o.mesh.position.z += move;
@@ -907,6 +870,7 @@ function updateGame(dt) {
     }
   }
 
+  // Collectibles
   for (let i=collectibles.length-1; i>=0; i--) {
     const c = collectibles[i];
     c.mesh.position.z += move;
@@ -930,20 +894,17 @@ function updateGame(dt) {
 
   obstacleTimer += dt;
   coinTimer += dt;
-  // Rintangan lebih padat
   if (obstacleTimer > cfg.spawnGap) {
     obstacleTimer = 0;
     spawnObstacle();
-    if (Math.random() < 0.7) spawnObstacle(); 
+    if (Math.random() < 0.6) spawnObstacle(); 
   }
-  // Koin lebih sering muncul
-  if (coinTimer > 0.7) {
+  if (coinTimer > 0.8) {
     coinTimer = 0;
     spawnCoin();
-    if (Math.random() < 0.6) spawnCoin(); 
+    if (Math.random() < 0.5) spawnCoin(); 
   }
 
-  // JARAK KUIS DIPERPANJANG (Durasi main lebih lama)
   const triggerDist = 180 + G.answeredCount * 130;
   if (!G.quizActive && G.answeredCount < 10 && distance > triggerDist) {
     openQuiz();
@@ -953,14 +914,11 @@ function updateGame(dt) {
 function collect(c) {
   spawnParticles(c.mesh.position.x, c.mesh.position.y, c.mesh.position.z);
   if (c.type === "coin") {
-    G.coins++; G.gameScore += 5;
-    sfx("coin");
+    G.coins++; G.gameScore += 5; sfx("coin");
   } else if (c.type === "star") {
-    G.gameScore += 25; G.coins += 2;
-    sfx("star");
+    G.gameScore += 25; G.coins += 2; sfx("star");
   } else {
-    G.gameScore += 15;
-    sfx("token");
+    G.gameScore += 15; sfx("token");
   }
   updateHUD();
 }
@@ -971,59 +929,88 @@ function onHit() {
     updateHUD();
   }
   sfx("hit");
-  cameraShake = 0.5;
+  cameraShake = 0.6;
 }
 
 function updateVisuals(dt) {
   if (G.running && !G.quizActive && !G.paused) {
-    runPhase += dt * (gameSpeed * 0.6); 
+    runPhase += dt * (gameSpeed * 0.7); 
   } else {
     runPhase += dt * 2;
   }
 
   if (player) {
-    const swing = Math.sin(runPhase) * 0.9;
+    const swing = Math.sin(runPhase) * 1.1; // Ayunan lebih lebar
+    const swingOpp = -swing;
     
-    if (!isDucking && !isJumping) {
-      playerParts.legL.rotation.x = swing;
-      playerParts.legR.rotation.x = -swing;
-      playerParts.armL.rotation.x = -swing * 0.9;
-      playerParts.armR.rotation.x = swing * 0.9;
-      player.position.y = Math.abs(Math.sin(runPhase * 2)) * 0.12; 
-    }
-
-    if (isDucking) {
-      playerParts.torso.scale.y = 0.6;
-      playerParts.head.position.y = 1.35;
-      playerParts.torso.position.y = 0.9;
-      playerParts.armL.rotation.x = 1.2;
-      playerParts.armR.rotation.x = 1.2;
-      playerParts.legL.rotation.x = 1.5;
-      playerParts.legR.rotation.x = 1.5;
-    } else {
+    if (!isDucking) {
+      // Animasi Lari Natural
+      if (isJumping) {
+        // Posisi Melompat
+        playerParts.legL.rotation.x = -0.5;
+        playerParts.legR.rotation.x = 0.5;
+        playerParts.armL.rotation.x = 0.5;
+        playerParts.armR.rotation.x = 0.5;
+      } else if (landTimer > 0) {
+        // Pendaratan (Squash)
+        playerParts.legL.rotation.x = 0;
+        playerParts.legR.rotation.x = 0;
+        playerParts.armL.rotation.x = 0;
+        playerParts.armR.rotation.x = 0;
+      } else {
+        // Lari Normal
+        playerParts.legL.rotation.x = swing;
+        playerParts.legR.rotation.x = swingOpp;
+        playerParts.armL.rotation.x = swingOpp * 0.8;
+        playerParts.armR.rotation.x = swing * 0.8;
+      }
+      
+      // Bouncing Badan
+      playerParts.torso.position.y = 1.15 + Math.abs(Math.sin(runPhase * 2)) * 0.15;
+      playerParts.head.position.y = 1.85 + Math.abs(Math.sin(runPhase * 2)) * 0.15;
+      
+      // Body Tilt (Condong ke depan)
+      playerParts.torso.rotation.x = 0.15; 
+      
+      // Reset Skala
       playerParts.torso.scale.y = 1;
-      playerParts.head.position.y = 1.85;
-      playerParts.torso.position.y = 1.15;
+      playerParts.head.scale.set(1,1,1);
+    } else {
+      // Posisi Menunduk (Duck)
+      playerParts.torso.rotation.x = 1.0; // Menunduk
+      playerParts.torso.position.y = 0.8;
+      playerParts.head.position.y = 1.2;
+      
+      // Kaki ditekuk
+      playerParts.legL.rotation.x = 1.2;
+      playerParts.legR.rotation.x = 1.2;
+      
+      // Tangan ke belakang
+      playerParts.armL.rotation.x = -1.5;
+      playerParts.armR.rotation.x = -1.5;
     }
 
+    // Miring saat pindah jalur (Lean)
     const xDiff = targetX - player.position.x;
-    targetLean = -xDiff * 0.3;
+    targetLean = -xDiff * 0.4;
     currentLean += (targetLean - currentLean) * Math.min(1, dt*10);
     player.rotation.z = currentLean;
-    player.rotation.y = Math.PI + (currentLean * 0.2); 
+    player.rotation.y = Math.PI + (currentLean * 0.3); 
 
+    // Squash & Stretch saat lompat/mendarat
     player.scale.y += (squashStretch - player.scale.y) * Math.min(1, dt*15);
     player.scale.x = 1 / Math.sqrt(player.scale.y);
     player.scale.z = 1 / Math.sqrt(player.scale.y);
   }
 
   if (camera) {
-    const shake = cameraShake > 0 ? (Math.random()-0.5)*cameraShake*0.2 : 0;
-    camera.position.x += (player.position.x * 0.5 - camera.position.x) * Math.min(1, dt*5);
-    camera.position.y += (4.5 + playerY*0.3 - camera.position.y) * Math.min(1, dt*5);
+    const shake = cameraShake > 0 ? (Math.random()-0.5)*cameraShake*0.3 : 0;
+    // Kamera mengikuti dengan sangat halus
+    camera.position.x += (player.position.x * 0.6 - camera.position.x) * Math.min(1, dt*4);
+    camera.position.y += (4.5 + playerY*0.4 - camera.position.y) * Math.min(1, dt*4);
     camera.position.z = 8.5 + shake;
     if (cameraShake > 0) cameraShake -= dt * 2;
-    camera.lookAt(player.position.x*0.5, 1.8, -10);
+    camera.lookAt(player.position.x * 0.6, 1.8, -10);
   }
 }
 
@@ -1038,14 +1025,14 @@ function doJump() {
   if (!G.running || G.quizActive || G.paused || G.finished) return;
   if (isJumping) return;
   isJumping = true;
-  playerVY = 12;
+  playerVY = 13;
   sfx("jump");
 }
 
 function doDuck() {
   if (!G.running || G.quizActive || G.paused || G.finished) return;
   isDucking = true;
-  duckTimer = 0.7;
+  duckTimer = 0.8;
   sfx("duck");
 }
 
