@@ -495,6 +495,12 @@ function buildCharacter(isMain) {
     eye.position.set(ex, 1.88, 0.32);
     group.add(eye);
   }
+  
+  // Mulut
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.02, 8, 12, Math.PI), new THREE.MeshStandardMaterial({color:0xcc3333}));
+  mouth.rotation.x = Math.PI; 
+  mouth.position.set(0, 1.72, 0.33);
+  group.add(mouth);
 
   // Topi
   parts.hatGroup = new THREE.Group();
@@ -571,6 +577,8 @@ function createMainPlayer() {
   const result = buildCharacter(true);
   player = result.group;
   playerParts = result.parts;
+  // KARAKTER MENGHADAP KAMERA (Berputar 180 derajat)
+  player.rotation.y = Math.PI; 
   player.position.set(0, 0, 0);
   scene.add(player);
 }
@@ -585,7 +593,7 @@ function rebuildMainPlayer() {
 /* ---------- CUSTOM PREVIEW SCENE ---------- */
 function initCustomPreview() {
   customScene = new THREE.Scene();
-  customScene.background = new THREE.Color(0x0a1226); // Sesuai CSS background
+  customScene.background = new THREE.Color(0x0a1226); 
   
   customCamera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 100);
   customCamera.position.set(0, 1.5, 4.5);
@@ -629,7 +637,6 @@ function animateCustomPreview() {
   requestAnimationFrame(animateCustomPreview);
   customAnimTime += 0.05;
   
-  // Animasi goyang lucu
   if (customPlayerGroup) {
     customPlayerGroup.rotation.y = Math.sin(customAnimTime * 0.5) * 0.3;
     customPlayerParts.armL.rotation.z = Math.sin(customAnimTime) * 0.1;
@@ -691,7 +698,7 @@ $("tabHat").querySelectorAll(".item-btn").forEach(btn => {
 $("confirmCustomBtn").addEventListener("click", () => {
   customScreen.classList.remove("active");
   menuScreen.classList.add("active");
-  rebuildMainPlayer(); // Terapkan ke karakter game
+  rebuildMainPlayer(); 
 });
 
 
@@ -1003,7 +1010,7 @@ function updateVisuals(dt) {
     targetLean = -xDiff * 0.4;
     currentLean += (targetLean - currentLean) * Math.min(1, dt*10);
     player.rotation.z = currentLean;
-    player.rotation.y = currentLean * 0.3;
+    player.rotation.y = Math.PI + (currentLean * 0.3); // Hadap depan + noleh saat pindah jalur
 
     player.scale.y += (squashStretch - player.scale.y) * Math.min(1, dt*15);
     player.scale.x = 1 / Math.sqrt(player.scale.y);
