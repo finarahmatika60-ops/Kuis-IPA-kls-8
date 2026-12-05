@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>DIGESTIVE DASH 3D</title>
+<title>MENDEL'S WORLD - GENETIKA & PEWARISAN SIFAT</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body { width:100%; height:100%; overflow:hidden; font-family:'Segoe UI',system-ui,sans-serif; background:#87CEEB; color:#fff; user-select:none; }
+  html,body { width:100%; height:100%; overflow:hidden; font-family:'Segoe UI',system-ui,sans-serif; background:#2d1b4e; color:#fff; user-select:none; }
   #gameContainer { position:fixed; inset:0; }
   canvas { display:block; }
 
   /* ===== HUD ===== */
   #hud { position:fixed; top:0; left:0; right:0; padding:14px 16px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; z-index:20; transition:opacity 0.3s; font-family:'Arial Black', Impact, sans-serif; }
-  .hud-box { background:rgba(10,20,45,.7); border:3px solid #fff; border-radius:15px; padding:8px 14px; font-size:16px; font-weight:900; box-shadow:0 4px 0 rgba(0,0,0,0.3); text-shadow:1px 1px 2px #000; }
+  .hud-box { background:rgba(20,10,45,.75); border:3px solid #fff; border-radius:15px; padding:8px 14px; font-size:16px; font-weight:900; box-shadow:0 4px 0 rgba(0,0,0,0.3); text-shadow:1px 1px 2px #000; }
   .hud-left { display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
   .hud-right { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
   #lives { color:#ff4a7a; letter-spacing:2px; }
@@ -22,9 +22,9 @@
   #progressHud { color:#5fd0ff; font-size:13px; }
 
   /* ===== QUIZ PANEL ===== */
-  #quizPanel { position:fixed; inset:0; background:rgba(5,10,25,.85); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:60; padding:16px; opacity:0; pointer-events:none; transition:opacity 0.3s ease; }
+  #quizPanel { position:fixed; inset:0; background:rgba(10,5,25,.85); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:60; padding:16px; opacity:0; pointer-events:none; transition:opacity 0.3s ease; }
   #quizPanel.active { opacity:1; pointer-events:auto; }
-  .quiz-card { width:min(680px,100%); max-height: 85vh; display: flex; flex-direction: column; background:linear-gradient(160deg,#12203f,#0a1226); border:3px solid #5fd0ff; border-radius:20px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,.6); transform:translateY(20px); transition:transform 0.3s ease; }
+  .quiz-card { width:min(680px,100%); max-height: 85vh; display: flex; flex-direction: column; background:linear-gradient(160deg,#1a1a4e,#0d0a2e); border:3px solid #5fd0ff; border-radius:20px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,.6); transform:translateY(20px); transition:transform 0.3s ease; }
   #quizPanel.active .quiz-card { transform:translateY(0); }
   .quiz-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-shrink: 0; }
   .quiz-num { background:#3a8ae0; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:800; }
@@ -50,8 +50,8 @@
   /* ===== SCREENS ===== */
   .screen { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:50; padding:16px; overflow-y:auto; opacity:0; transition:opacity 0.4s ease; }
   .screen.active { display:flex; opacity:1; }
-  .screen-bg { position:absolute; inset:0; background:linear-gradient(160deg,#0a1226 0%,#101c3a 50%,#1a1140 100%); z-index:-1; }
-  .card { width:min(520px,100%); background:rgba(12,22,45,.92); border:3px solid rgba(90,180,240,.35); border-radius:22px; padding:26px 22px; box-shadow:0 20px 80px rgba(0,0,0,.6); backdrop-filter:blur(10px); }
+  .screen-bg { position:absolute; inset:0; background:linear-gradient(160deg,#0a0518 0%,#1a1040 50%,#2d1b4e 100%); z-index:-1; }
+  .card { width:min(520px,100%); background:rgba(15,10,35,.95); border:3px solid rgba(90,180,240,.35); border-radius:22px; padding:26px 22px; box-shadow:0 20px 80px rgba(0,0,0,.6); backdrop-filter:blur(10px); }
   h1.logo { text-align:center; font-size:clamp(22px,6vw,34px); font-weight:900; letter-spacing:1px; background:linear-gradient(90deg,#5fd0ff,#a87dff,#ffd54a); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:4px; }
   .subtitle { text-align:center; font-size:13px; color:#b8d4f0; margin-bottom:20px; line-height:1.4; }
   label { display:block; font-size:13px; font-weight:700; color:#9fd8ff; margin-bottom:6px; }
@@ -90,7 +90,7 @@
   @media (pointer:coarse){ #touchBtns{ display:flex; } #ctrlHint{ display:none; } }
 
   /* ===== COUNTDOWN ===== */
-  #countdown { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:55; background:rgba(5,10,25,.6); font-size:120px; font-weight:900; color:#fff; text-shadow:0 0 40px rgba(95,208,255,.7), 0 4px 0 #3a8ae0; opacity:0; transition:opacity 0.3s; }
+  #countdown { position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:55; background:rgba(10,5,25,.6); font-size:120px; font-weight:900; color:#fff; text-shadow:0 0 40px rgba(95,208,255,.7), 0 4px 0 #3a8ae0; opacity:0; transition:opacity 0.3s; }
   #countdown.active { display:flex; opacity:1; }
   @keyframes pop { 0%{transform:scale(.3);opacity:0;} 50%{transform:scale(1.15);opacity:1;} 100%{transform:scale(1);opacity:1;} }
   #countdown span { animation:pop .5s ease; }
@@ -176,8 +176,8 @@
 <div id="menuScreen" class="screen active">
   <div class="screen-bg"></div>
   <div class="card">
-    <h1 class="logo">DIGESTIVE DASH 3D</h1>
-    <p class="subtitle">Berlari, hindari rintangan, dan jawab tantangan Sistem Pencernaan Manusia!</p>
+    <h1 class="logo">MENDEL'S WORLD</h1>
+    <p class="subtitle">Berlari, hindari rintangan, dan jawab tantangan Genetika & Pewarisan Sifat!</p>
     <label for="nameInput">Nama Siswa</label>
     <input id="nameInput" type="text" placeholder="Masukkan nama lengkap" maxlength="30" />
     <label for="classInput">Kelas</label>
@@ -276,18 +276,18 @@
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
 <script>
-/* ---------- SOAL ---------- */
+/* ---------- SOAL GENETIKA ---------- */
 const QUIZ_BANK = [
-  { q:"Organ pencernaan yang berfungsi menghubungkan mulut dengan lambung dan menyalurkan makanan melalui gerakan peristaltik adalah ....", o:["Usus halus","Kerongkongan","Usus besar","Rektum"], a:1, p:"Kerongkongan menyalurkan makanan dari mulut menuju lambung melalui gerakan peristaltik." },
-  { q:"Organ yang berfungsi menyerap sebagian besar nutrisi hasil pencernaan adalah ....", o:["Mulut","Kerongkongan","Lambung","Usus halus"], a:3, p:"Usus halus merupakan tempat utama penyerapan nutrisi, seperti glukosa dan asam amino." },
-  { q:"Hati merupakan salah satu organ pencernaan tambahan yang memiliki peran penting dalam pencernaan makanan. Fungsi hati adalah ....", o:["Menghasilkan enzim pepsin","Menghasilkan cairan empedu untuk membantu pencernaan lemak","Menyerap nutrisi dari makanan","Menghasilkan hormon insulin"], a:1, p:"Hati menghasilkan cairan empedu yang membantu mengemulsikan lemak menjadi butiran kecil agar lebih mudah dicerna oleh lipase." },
-  { q:"Kantung empedu memiliki hubungan dengan hati dalam proses pencernaan. Fungsi utama kantung empedu adalah ....", o:["Menghasilkan enzim pencernaan","Menghasilkan cairan empedu","Menyimpan dan memekatkan cairan empedu","Menguraikan protein menjadi asam amino"], a:2, p:"Cairan empedu diproduksi oleh hati, kemudian disimpan dan dipekatkan di dalam kantung empedu sebelum dialirkan ke usus halus." },
-  { q:"Ketika seseorang mengunyah makanan, gigi memotong dan menghaluskan makanan menjadi bagian yang lebih kecil. Proses tersebut termasuk pencernaan ....", o:["Kimiawi","Mekanis","Penyerapan","Pengeluaran"], a:1, p:"Pencernaan mekanis merupakan penghancuran makanan secara fisik tanpa mengubah susunan kimianya." },
-  { q:"Pencernaan kimiawi terjadi dengan bantuan enzim yang menguraikan zat makanan menjadi lebih sederhana. Contoh proses tersebut adalah ....", o:["Gigi menghancurkan makanan","Otot lambung meremas makanan","Enzim amilase memecah pati menjadi gula sederhana","Lidah mencampurkan makanan dengan air liur"], a:2, p:"Amilase merupakan enzim yang membantu menguraikan pati sehingga termasuk proses pencernaan kimiawi." },
-  { q:"Enzim pepsin yang terdapat di dalam lambung berfungsi untuk ....", o:["Menguraikan lemak","Menguraikan protein menjadi peptida yang lebih kecil","Menguraikan pati menjadi gula sederhana","Menyerap air dari sisa makanan"], a:1, p:"Pepsin merupakan enzim lambung yang membantu proses pencernaan protein." },
-  { q:"Hasil akhir pencernaan karbohidrat, protein, dan lemak secara berurutan adalah ....", o:["Monosakarida, asam amino, asam lemak dan monogliserida","Asam amino, glukosa, dan air","Asam lemak, protein, dan monosakarida","Glukosa, lemak, dan protein"], a:0, p:"Karbohidrat diuraikan menjadi monosakarida, protein menjadi asam amino, sedangkan lemak menjadi asam lemak dan monogliserida." },
-  { q:"Pankreas menghasilkan enzim yang membantu mencerna karbohidrat, protein, dan lemak. Jika produksi enzim pankreas terganggu, akibat yang mungkin terjadi adalah ....", o:["Proses pencernaan zat makanan di usus halus menjadi terganggu","Gigi tidak dapat menghancurkan makanan","Makanan tidak dapat masuk ke kerongkongan","Rektum tidak dapat menyimpan feses"], a:0, p:"Enzim pankreas membantu menguraikan berbagai zat makanan. Jika produksinya terganggu, proses pencernaan di usus halus juga dapat terganggu." },
-  { q:"Seseorang mengonsumsi makanan yang mengandung karbohidrat, protein, dan lemak. Zat makanan tersebut harus diuraikan oleh enzim sebelum diserap oleh usus halus. Hubungan yang tepat antara proses pencernaan dan pemenuhan kebutuhan tubuh adalah ....", o:["Enzim menguraikan makanan menjadi zat sederhana agar dapat diserap dan dimanfaatkan tubuh","Enzim mengubah seluruh makanan menjadi feses","Usus halus menghancurkan makanan menggunakan gigi","Hati menyerap seluruh nutrisi untuk menghasilkan energi"], a:0, p:"Enzim membantu menguraikan makanan menjadi molekul sederhana, kemudian usus halus menyerap nutrisi tersebut agar dapat digunakan tubuh untuk energi, pertumbuhan, dan perbaikan jaringan." }
+  { q:"Cabang ilmu biologi yang mempelajari gen, pewarisan sifat, dan variasi pada makhluk hidup disebut ....", o:["Ekologi","Genetika","Anatomi","Fisiologi"], a:1, p:"Genetika adalah cabang biologi yang mempelajari pewarisan sifat dari induk kepada keturunannya." },
+  { q:"Molekul yang berfungsi menyimpan informasi genetik dan memiliki struktur heliks ganda adalah ....", o:["Protein","RNA","DNA","Lemak"], a:2, p:"DNA (Deoxyribonucleic Acid) berbentuk heliks ganda (double helix) dan menyimpan informasi genetik." },
+  { q:"Hubungan antara gen dan kromosom yang tepat adalah ....", o:["Gen merupakan bagian dari DNA yang terdapat pada kromosom","Kromosom merupakan bagian dari gen","Gen dan kromosom tidak memiliki hubungan","Kromosom hanya terdapat pada sel kelamin"], a:0, p:"Gen adalah segmen DNA yang terletak di dalam kromosom dan berfungsi mengatur sifat." },
+  { q:"Individu yang memiliki pasangan alel berbeda, misalnya Bb, disebut ....", o:["Homozigot dominan","Homozigot resesif","Heterozigot","Fenotipe"], a:2, p:"Heterozigot adalah individu yang memiliki dua alel berbeda untuk satu sifat (misal Bb)." },
+  { q:"Seorang anak memiliki rambut keriting seperti ayahnya dan bentuk mata seperti ibunya. Hal tersebut menunjukkan bahwa ....", o:["Anak hanya mewarisi sifat dari ayah","Anak memperoleh kombinasi informasi genetik dari kedua orang tua","Sifat anak tidak dipengaruhi oleh orang tua","Anak hanya mewarisi sifat dari ibu"], a:1, p:"Anak mewarisi gen dari ayah dan ibu, sehingga sifat yang muncul merupakan kombinasi keduanya." },
+  { q:"Berdasarkan Hukum I Mendel, peristiwa yang terjadi ketika pembentukan gamet adalah ....", o:["Sepasang alel bergabung menjadi satu","Sepasang alel memisah sehingga setiap gamet membawa satu alel","Semua alel masuk ke dalam satu gamet","Alel dominan selalu menghilangkan alel resesif"], a:1, p:"Hukum I Mendel (Hukum Segregasi) menyatakan bahwa pasangan alel memisah saat pembentukan gamet." },
+  { q:"Jika suatu individu memiliki genotipe Bb, macam gamet yang dapat dibentuk adalah ....", o:["BB dan bb","Bb dan bb","B dan b","BB dan Bb"], a:2, p:"Individu Bb bersifat heterozigot, sehingga saat meiosis alel B dan b memisah membentuk 2 macam gamet." },
+  { q:"Tanaman berbunga ungu homozigot dominan (AA) disilangkan dengan tanaman berbunga putih homozigot resesif (aa). Genotipe seluruh keturunan F1 adalah ....", o:["AA","Aa","aa","AA dan aa"], a:1, p:"Persilangan AA x aa menghasilkan keturunan F1 yang semuanya bergenotipe Aa." },
+  { q:"Jika tanaman heterozigot (Aa) disilangkan dengan sesamanya (Aa), perbandingan fenotipe keturunannya dengan dominansi penuh adalah ....", o:["1 : 1","1 : 2 : 1","3 : 1","9 : 3 : 3 : 1"], a:2, p:"Persilangan Aa x Aa menghasilkan fenotipe dominan : resesif = 3 : 1 pada F2." },
+  { q:"Bunyi Hukum II Mendel (Hukum Asortasi Bebas) adalah ....", o:["Sepasang alel akan selalu bergabung saat pembentukan gamet.","Alel-alel dari gen yang berbeda berasortasi secara bebas saat pembentukan gamet.","Setiap individu hanya mewarisi sifat dari salah satu induknya.","Alel dominan selalu menghilangkan alel resesif."], a:1, p:"Hukum II Mendel menyatakan bahwa alel dari gen yang berbeda dapat berpasangan secara bebas saat pembentukan gamet." }
 ];
 
 /* ---------- GLOBAL STATE ---------- */
@@ -349,8 +349,9 @@ let customAnimTime = 0;
 
 function initThree() {
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x87CEEB); 
-  scene.fog = new THREE.Fog(0x87CEEB, 40, 100);
+  // Latar belakang bertema genetika (ungu gelap / magis)
+  scene.background = new THREE.Color(0x2d1b4e); 
+  scene.fog = new THREE.Fog(0x2d1b4e, 40, 100);
 
   camera = new THREE.PerspectiveCamera(65, window.innerWidth/window.innerHeight, 0.1, 200);
   camera.position.set(0, 4.5, 8.5);
@@ -375,8 +376,9 @@ function initThree() {
   const amb = new THREE.AmbientLight(0xffffff, 0.5);
   scene.add(amb);
 
+  // Tanah bernuansa biru keunguan
   const groundGeo = new THREE.PlaneGeometry(60, 400);
-  const groundMat = new THREE.MeshStandardMaterial({ color:0xD2B48C, roughness:0.9 });
+  const groundMat = new THREE.MeshStandardMaterial({ color:0x1a1030, roughness:0.9 });
   const ground = new THREE.Mesh(groundGeo, groundMat);
   ground.rotation.x = -Math.PI/2;
   ground.position.z = -150;
@@ -386,46 +388,51 @@ function initThree() {
   const groundGroup = new THREE.Group();
   scene.add(groundGroup);
 
+  // Pinggir jalan (Rumput sintetis ungu)
   for (const side of [-1, 1]) {
-    const sw = new THREE.Mesh(new THREE.BoxGeometry(10, 0.5, 400), new THREE.MeshStandardMaterial({ color:0x3a9a3a, roughness:0.9 }));
+    const sw = new THREE.Mesh(new THREE.BoxGeometry(10, 0.5, 400), new THREE.MeshStandardMaterial({ color:0x3a1a5e, roughness:0.9 }));
     sw.position.set(side*8.5, 0.25, -150); sw.receiveShadow = true; groundGroup.add(sw);
     const curb = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 400), new THREE.MeshStandardMaterial({ color:0xcccccc }));
     curb.position.set(side*3.8, 0.3, -150); groundGroup.add(curb);
   }
 
+  // Bantalan Rel
   for (let i=0; i<3; i++) {
     const lx = lanes[i];
     for (let z = 10; z > -200; z -= 3) {
-      const sleeper = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.2, 0.6), new THREE.MeshStandardMaterial({ color:0x8B4513, roughness:0.9 }));
+      const sleeper = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.2, 0.6), new THREE.MeshStandardMaterial({ color:0x4a2a6e, roughness:0.9 }));
       sleeper.position.set(lx, 0.1, z); sleeper.receiveShadow = true; groundGroup.add(sleeper);
     }
+    // Rel Baja
     for (let side of [-0.6, 0.6]) {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.15, 400), new THREE.MeshStandardMaterial({ color:0xaaaaaa, metalness:0.8, roughness:0.3 }));
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.15, 400), new THREE.MeshStandardMaterial({ color:0xaaaaff, metalness:0.8, roughness:0.3 }));
       rail.position.set(lx + side, 0.25, -150); rail.receiveShadow = true; groundGroup.add(rail);
     }
   }
 
+  // Gedung & Pohon (Nuansa Genetika)
   for (let i=0;i<30;i++){
     const side = i%2===0 ? -1 : 1;
     const z = 0 - i*14;
     const h = 8 + Math.random()*15;
     const w = 4 + Math.random()*4;
     const bGeo = new THREE.BoxGeometry(w, h, w);
-    const colors = [0xff6b6b, 0xffd54a, 0x4ecdc4, 0x5fa8e0, 0xff9f43];
+    const colors = [0x5fd0ff, 0xa87dff, 0xffd54a, 0x3ee07f]; // Warna neon
     const bMat = new THREE.MeshStandardMaterial({ color: colors[i%colors.length], roughness:0.6 });
     const b = new THREE.Mesh(bGeo, bMat);
     b.position.set(side*(12 + Math.random()*4), h/2, z); b.castShadow = true; b.receiveShadow = true;
     groundGroup.add(b);
 
-    const winMat = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffffcc, emissiveIntensity:0.5 });
+    const winMat = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffffcc, emissiveIntensity:0.8 });
     for (let wy=0; wy<Math.floor(h/3); wy++){
       const win = new THREE.Mesh(new THREE.BoxGeometry(w*0.6, 1, 0.1), winMat);
       win.position.set(b.position.x, 2 + wy*3, z + w/2 + 0.05);
       groundGroup.add(win);
     }
     
+    // Pohon Kacang Ercis / Tanaman
     if (i%2 === 0) {
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.3,2,6), new THREE.MeshStandardMaterial({color:0x8B4513}));
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.3,2,6), new THREE.MeshStandardMaterial({color:0x3ee07f}));
       trunk.position.set(side*7.5, 1, z-5); groundGroup.add(trunk);
       const crown = new THREE.Mesh(new THREE.SphereGeometry(1.5,8,8), new THREE.MeshStandardMaterial({color:0x2ecc71}));
       crown.position.set(side*7.5, 3, z-5); crown.castShadow = true; groundGroup.add(crown);
@@ -688,9 +695,9 @@ function spawnObstacle() {
   } else {
     type = "train"; 
     mesh = new THREE.Group();
-    const car = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.0, 6.0), new THREE.MeshStandardMaterial({ color:0xe74c3c, roughness:0.4, metalness:0.3 }));
+    const car = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.0, 6.0), new THREE.MeshStandardMaterial({ color:0x4a2a6e, roughness:0.4, metalness:0.3 }));
     car.position.y = 1.5; car.castShadow = true; mesh.add(car);
-    const winMat = new THREE.MeshStandardMaterial({ color:0x87CEEB, metalness:0.8, roughness:0.1 });
+    const winMat = new THREE.MeshStandardMaterial({ color:0x5fd0ff, metalness:0.8, roughness:0.1 });
     for(let k=0; k<3; k++){
         const win = new THREE.Mesh(new THREE.BoxGeometry(1.8,0.8,0.1), winMat);
         win.position.set(0, 1.8, 3.01 - k*1.5); mesh.add(win);
@@ -1313,11 +1320,11 @@ function endGameFinished() {
   
   $("resultScore").innerHTML = `${finalQuizScore}<span>/100</span>`;
 
-  let motiv = "Hebat! Kamu telah menyelesaikan petualangan dan tantangan Sistem Pencernaan Manusia!";
-  if (finalQuizScore === 100) motiv = "Sempurna! Kamu menguasai Sistem Pencernaan Manusia dengan luar biasa! 🏆";
-  else if (finalQuizScore >= 80) motiv = "Luar biasa! Pemahamanmu tentang Sistem Pencernaan Manusia sangat baik! 🌟";
-  else if (finalQuizScore >= 60) motiv = "Bagus! Terus tingkatkan pemahamanmu tentang Sistem Pencernaan Manusia! 💪";
-  else motiv = "Jangan menyerah! Pelajari kembali materi Sistem Pencernaan Manusia dan coba lagi! 📚";
+  let motiv = "Hebat! Kamu telah menyelesaikan petualangan dan tantangan Genetika Manusia!";
+  if (finalQuizScore === 100) motiv = "Sempurna! Kamu menguasai Genetika & Pewarisan Sifat dengan luar biasa! 🏆";
+  else if (finalQuizScore >= 80) motiv = "Luar biasa! Pemahamanmu tentang Genetika & Pewarisan Sifat sangat baik! 🌟";
+  else if (finalQuizScore >= 60) motiv = "Bagus! Terus tingkatkan pemahamanmu tentang Genetika & Pewarisan Sifat! 💪";
+  else motiv = "Jangan menyerah! Pelajari kembali materi Genetika & Pewarisan Sifat dan coba lagi! 📚";
   $("resultMotiv").textContent = motiv;
 
   $("downloadMsg").className = "msg";
@@ -1463,7 +1470,7 @@ $("downloadBtn").addEventListener("click", () => {
     btn.disabled = false;
 
     const link = document.createElement('a');
-    link.download = `Hasil_DigestiveDash_${G.studentName.replace(/\s+/g, '_')}.png`;
+    link.download = `Hasil_MendelsWorld_${G.studentName.replace(/\s+/g, '_')}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
     
